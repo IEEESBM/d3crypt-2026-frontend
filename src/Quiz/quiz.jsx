@@ -96,33 +96,32 @@ function Quiz() {
             ))}
         </div>
         <div className="hints-container">
-          <div className={`hint ${hintRequests === 0 ? "blur" : ""}`}>
+          <p className={`hint ${hintRequests < 1 ? "blur" : ""}`}>
             {hintRequests === 0
-              ? "Hints here"
-              : hintRequests === 1
-              ? "Hint 1: This is hint 1 text."
-              : "Hint 2: This is hint 2 text."}
-          </div>
-          {hintRequests < 2 && (
-            <button onClick={requestHint} className="unlock-button">
-              {hintRequests === 0
-                ? "Request Hint (-30 points)"
-                : "Request Hint (-50 points)"}
-            </button>
-          )}
+              ? "Hint 1 here"
+              : "Hint 1: This is hint 1 text. Quick brown old fox"}
+          </p>
+          <p className={`hint ${hintRequests < 2 ? "blur" : ""}`}>
+            {hintRequests < 2
+              ? "Hint 2 here"
+              : "Hint 1: This is hint 2 text. Quick brown young fox"}
+          </p>
+          <button
+            onClick={requestHint}
+            className="unlock-button"
+            disabled={hintRequests === 2}
+          >
+            {hintRequests === 0
+              ? "Request Hint (-30 points)"
+              : "Request Hint (-50 points)"}
+          </button>
         </div>
       </div>
       <div className="bottom-container">
-        <div className="button-container">
-          <button onClick={handleSkip} className="skip-button">
-            Skip
-          </button>
-          <Answer
-            onSubmit={handleSubmit}
-            answer={answer}
-            setAnswer={setAnswer}
-          />
-        </div>
+        <button onClick={handleSkip} className="skip-button">
+          Skip
+        </button>
+        <Answer onSubmit={handleSubmit} answer={answer} setAnswer={setAnswer} />
       </div>
       {showPopup && (
         <Popup
