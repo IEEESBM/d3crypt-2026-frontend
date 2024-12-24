@@ -4,6 +4,7 @@
   justify-content: center;
   animation: fadeIn 1s ease-in-out;
   max-width: 100rem;
+  margin: auto;
 }
 
 @keyframes fadeIn {
@@ -249,5 +250,16 @@
   .skip-button {
     width: 100%;
     margin-bottom: 1rem;
+  }
+
+  .answer-container {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .answer-input {
+    height: 4.2rem;
+    width: auto;
   }
 }
