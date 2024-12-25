@@ -129,8 +129,8 @@
     top: calc(570vw + 900px);
   }
   .contact-h {
-    font-size: 30px;
-    top: 50px;
+    font-size: 10vw;
+    top: -5px;
     text-align: center;
   }
   .contact-h {
@@ -142,10 +142,12 @@
     /* background-color: antiquewhite; */
     width: 100%;
     overflow-x: hidden;
+    overflow-y: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding-bottom: 26px;
   }
   .contact-img {
     justify-content: center;
@@ -160,11 +162,12 @@
   
     
   .logo-img {
+    scale: 1.4;
     height: 55px;
     width: 55px;
     position: absolute;
     top: 25px;
-    left: 50%;
+    left: 52%;
     transform: translateX(-50%);
   }
   .c-box-text {
@@ -179,31 +182,34 @@
   .contact-row {
     max-width: 600px;
     position: absolute;
-    top: 140px;
+    top: 110px;
     overflow-x: hidden;
     flex-direction: column;
     display: flex;
+    overflow: hidden;
   }
 
   .footer-content {
     width: 100%;
     height: 52px;
     position: absolute;
-    left: 50%;
+    left: 51%;
     transform: translateX(-50%);
     text-align: center;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 15px;
+    padding-top: 10px;
   }
 
   .footer-icon {
     margin: 0px 15px;
-    margin-top: 180px;
+    margin-top: 190px;
     width: 24px;
     height: 24px;
     background-color: white;
     border-radius: 50%;
     border: none;
+    scale: 1.2;
   }
 
   .footer-c {

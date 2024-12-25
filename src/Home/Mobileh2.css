@@ -19,15 +19,17 @@
     position: absolute;
     width: 60vw;
     height: 60vw;
-    margin-left: 20vw;
-    top: 75vw;
+    margin-left: 21vw;
+    top: 71vw;
+    scale: 0.8;
   }
   .faq-img {
     position: absolute;
     width: 70vw;
     height: 50vw;
-    left: 15vw;
-    top: 290vw;
+    left: 17vw;
+    top: 280vw;
+    scale: 1.2;
   }
   .rules-img {
     position: absolute;
@@ -35,19 +37,19 @@
     height: 40vw;
     left: 27vw;
     top: 515vw;
-    scale: 2.3;
+    scale: 2.4;
   }
 
   .about-text {
     position: absolute;
     width: 90vw;
     height: 114px;
-    top: 30vw;
+    top: 32vw;
 
     /* font-family: "Avenir LT Std"; */
     font-style: normal;
     font-weight: 350;
-    font-size: 3.5vw;
+    font-size: 16px;
     line-height: 160%;
     /* or 26px */
     text-align: center;
@@ -81,7 +83,7 @@
     font-family: Poppins;
     font-style: normal;
     font-weight: bold;
-    font-size: 10vw;
+    font-size: 50px;
     line-height: 160%;
     left: 50%;
     transform: translateX(-50%);
@@ -90,7 +92,7 @@
   }
   .faq-list1 {
     position: absolute;
-    width: 80vw;
+    width: 90vw;
     height: 104px;
     left: 10%;
     top: 170vw;
@@ -109,10 +111,10 @@
   }
   .faq-list2 {
     position: absolute;
-    width: 80vw;
+    width: 90vw;
     height: 104px;
     left: 10%;
-    top: 205vw;
+    top: 200vw;
 
     font-family: Poppins;
     font-style: normal;
@@ -129,7 +131,7 @@
   }
   .faq-list3 {
     position: absolute;
-    width: 80vw;
+    width: 90vw;
     height: 104px;
     left: 10%;
     top: 225vw;
@@ -157,7 +159,7 @@
     width: 250px;
     height: 46px;
     left: 27%;
-    top: 255vw;
+    top: 250vw;
     border: none;
     background: lightcyan;
     left: 50%;
@@ -190,7 +192,7 @@
   }
   .rules-head {
     position: absolute;
-    left: 50%;
+    left: 51%;
     transform: translateX(-50%);
     top: 345vw;
     font-family: Poppins;
@@ -205,11 +207,11 @@
     position: absolute;
     left: 10%;
     top: 370vw;
-    width: 80vw;
+    width: 90vw;
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
-    font-size: 3vw;
+    font-size: 25px;
     line-height: 160%;
     text-align: left;
     align-items: center;
@@ -219,12 +221,12 @@
   .rules-list2 {
     position: absolute;
     left: 10%;
-    top: 390vw;
-    width: 80vw;
+    top: 382vw;
+    width: 90vw;
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
-    font-size: 3vw;
+    font-size: 17px;
     line-height: 160%;
     text-align: left;
     align-items: center;
@@ -233,16 +235,16 @@
   }
   .rules-list3 {
     position: absolute;
-    width: 80vw;
+    width: 90vw;
 
-    height: 51px;
+    height: 51xpx;
     left: 10%;
-    top: 420vw;
+    top: 410vw;
 
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
-    font-size: 3vw;
+    font-size: 17px;
     line-height: 160%;
     /* or 29px */
 
@@ -256,13 +258,13 @@
     position: absolute;
 
     left: 10%;
-    top: 445vw;
-    width: 80vw;
+    top: 438vw;
+    width: 90vw;
 
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
-    font-size: 3vw;
+    font-size: 17px;
     line-height: 160%;
     /* or 29px */
 
@@ -274,7 +276,7 @@
   }
   .rules-list5 {
     position: absolute;
-    width: 80vw;
+    width: 90vw;
 
     left: 10%;
     top: 475vw;
@@ -282,7 +284,7 @@
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
-    font-size: 3vw;
+    font-size: 17px;
     line-height: 160%;
     /* or 29px */
 
@@ -299,7 +301,7 @@
     width: 250px;
     height: 46px;
     left: 27%;
-    top: 480vw;
+    top: 478vw;
     border: none;
     background: lightcyan;
     left: 50%;
@@ -310,13 +312,13 @@
     position: absolute;
     width: fit-content;
 
-    top: 13px;
-    left: 50%;
+    top: 11px;
+    left: 51%;
     transform: translateX(-50%);
     /* font-family: Avenir LT Std; */
     font-style: normal;
     font-weight: 750;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 160%;
     /* or 26px */
 
