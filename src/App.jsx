@@ -1,11 +1,38 @@
-import "react";
+import React from "react";
 import "./App.css";
+// import MobileNavbar from "./MobileNav/MobileNav.jsx";
+import Navbar from "./Navbar/Navbar.jsx";
+import MobileNav from "./MobileNav/MobileNav.jsx";
+import Home from "./Home/Home.jsx";
+import H2 from "./Home/H2.jsx";
+import Mobileh2 from "./Home/Mobileh2.jsx";
+import Contact from "./Home/Contact.jsx";
 import Quiz from "./Quiz/quiz.jsx";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
+function LandingPage() {
+  return (
+    <>
+      <Home />
+      <Navbar />
+      <MobileNav />
+      <H2 />
+      <Mobileh2 />
+      <Contact />
+    </>
+  );
+}
 
 function App() {
   return (
     <div className="app-container">
-      <Quiz />
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/quiz" element={<Quiz />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
