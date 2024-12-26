@@ -20,10 +20,10 @@ export default function NavBar() {
     <>
       <div className="nav-container">
         <div className="nav-logo">
-          {/* <Link to={"/"} id="nav-link"> */}
-          <img src={logo} className="logo-1" />
-          <span className="nav-crypt-2">Crypt</span>
-          {/* </Link> */}
+          <Link to={"/"}>
+            <img src={logo} className="logo-1" />
+            <span className="nav-crypt-2">Crypt</span>
+          </Link>
         </div>
         <div className="main-nav">
           <div className="nav-item">
