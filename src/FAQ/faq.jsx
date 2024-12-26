@@ -7,7 +7,7 @@ export default function FAQs() {
       <div class="accordion" id="accordionExample">
         <div class="accordion-item" id="accordion-item">
           <div class="accordion-header" id="headingOne">
-            <button
+            <button 
               class="accordion-button"
               type="button"
               data-bs-toggle="collapse"
@@ -26,7 +26,7 @@ export default function FAQs() {
             data-bs-parent="#accordionExample"
           >
             <div class="accordion-body">
-            D3CRYPT is an online guessing game made to test your analytical aptitude. The event will be live from 13th-14th February 2022.
+            D3CRYPT is an online guessing game made to test your analytical aptitude. The event will be live from 6th April 6 P.M. - 8th April 6 P.M.
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@ export default function FAQs() {
           </h2>
           <div
             id="collapseTwo"
-            class="accordion-collapse collapse"
+            class="accordion-collapse collapse show"
             aria-labelledby="headingTwo"
             data-bs-parent="#accordionExample"
           >
@@ -73,7 +73,7 @@ export default function FAQs() {
           </div>
           <div
             id="collapseThree"
-            class="accordion-collapse collapse"
+            class="accordion-collapse collapse show"
             aria-labelledby="headingThree"
             data-bs-parent="#accordionExample"
           >
