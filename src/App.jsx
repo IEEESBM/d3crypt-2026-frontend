@@ -8,7 +8,8 @@ import H2 from "./Home/H2.jsx";
 import Mobileh2 from "./Home/Mobileh2.jsx";
 import Contact from "./Home/Contact.jsx";
 import Quiz from "./Quiz/quiz.jsx";
-import Rules from "./Home/Rules.jsx";
+import Rules from "./Rules/rules.jsx";
+import FAQs from "./FAQ/faq.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function LandingPage() {
@@ -31,6 +32,8 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/faq" element={<FAQs />} />
+          <Route path="/rules" element={<Rules />} />
           <Route path="/quiz" element={<Quiz />} />
         </Routes>
       </BrowserRouter>

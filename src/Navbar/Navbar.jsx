@@ -32,14 +32,14 @@ export default function NavBar() {
             </a>
           </div>
           <div className="nav-item">
-            {/* <Link to={"/faq"} id="nav-link"> */}
+          <Link to={"/faq"} id="nav-link">
             FAQ
-            {/* </Link> */}
+          </Link>
           </div>{" "}
           <div className="nav-item">
-            {/* <Link to={"/rules"} id="nav-link"> */}
+          <Link to={"/rules"} id="nav-link">
             Rules
-            {/* </Link> */}
+          </Link>
           </div>
           <div className="nav-item">
             <a id="nav-link" href="/#contact">
