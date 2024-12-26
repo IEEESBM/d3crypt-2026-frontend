@@ -36,6 +36,7 @@
   left: 10%;
   top:0.8%;
   scale: 1.2;
+  width: 1fr;
 }
 
 .logo-1 {
@@ -167,6 +168,7 @@
   border: none;
   padding: 1rem 2rem;
   border-radius: 50px;
+  width: 1fr;
 }
 /* .overlay {
   border-radius: 2.89vw;

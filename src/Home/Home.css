@@ -503,7 +503,7 @@
     font-weight: 750;
     font-size: 36px;
     line-height: 160%;
-    color: #fd565d;
+    color: #b766a1;
   }
   .head_text {
     position: absolute;
@@ -658,6 +658,9 @@
 }
 
 @media only screen and (max-width: 600px) {
+  body{
+    overflow-x: hidden;
+  }
   .noot-1,
   .noot-2,
   .noot-3,
