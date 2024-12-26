@@ -94,17 +94,39 @@
 .isLoggedin {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 3rem;
   position: absolute;
   left: 75%;
   top: 2.2rem;
 
 }
 
-.register-btn,
-.login-btn {
+.register-btn{
   background: transparent;
   border: none;
+  background: linear-gradient(to right, #e04f12, #ad2c2b);
+  border-radius: 20px;
+  position: absolute;
+  padding-left: 35px;
+  padding-right: 35px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  top: 3%;
+  left: 73%;
+}
+
+.login-btn{
+  background: transparent;
+  border: none;
+  background: linear-gradient(to right, #e04f12, #ad2c2b);
+  border-radius: 20px;
+  position: absolute;
+  padding-left: 35px;
+  padding-right: 35px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  top: 3%;
+  left: 85%;
 }
 
 .register,

@@ -7,7 +7,7 @@ import axios from "axios";
 
 export default function NavBar() {
   // const { isLoggedIn } = useSelector((state) => state.signUp);
-  const isLoggedIn = true;
+  const isLoggedIn = false;
   var [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
   );
@@ -79,12 +79,12 @@ export default function NavBar() {
             </button>
             {/* </Link> */}
 
-            {/* <Link to={"/signin"}> */}
+            {/*<Link to={"/signin"}> */}
             <button className="login-btn">
               <span className="login">Sign in</span>
               <AiOutlineArrowRight className="right-arrow" />
             </button>
-            {/* </Link> */}
+            {/*</Link> */}
           </>
         )}
       </div>
