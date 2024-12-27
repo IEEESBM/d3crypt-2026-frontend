@@ -25,6 +25,7 @@
 .wrapper h1{
   font-size: 36px;
   text-align: center;
+  color: white;
 }
 
 .wrapper .input-box{
@@ -40,8 +41,7 @@
   background: transparent;
   border: none;
   outline: none;
-  border: 2px solid black ;
-  border-radius: 40px;
+  border-bottom: 2px solid black ;
   padding: 20px 20px 20px 20px;
   font-size: 16px;
 }
