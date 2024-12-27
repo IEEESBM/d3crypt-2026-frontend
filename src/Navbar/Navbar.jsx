@@ -79,12 +79,12 @@ export default function NavBar() {
             </button>
             {/* </Link> */}
 
-            {/*<Link to={"/signin"}> */}
+          <Link to={"/signin"}>
             <button className="login-btn">
               <span className="login">Sign in</span>
               <AiOutlineArrowRight className="right-arrow" />
             </button>
-            {/*</Link> */}
+          </Link>
           </>
         )}
       </div>

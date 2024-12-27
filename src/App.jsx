@@ -10,6 +10,7 @@ import Contact from "./Home/Contact.jsx";
 import Quiz from "./Quiz/quiz.jsx";
 import Rules from "./Rules/rules.jsx";
 import FAQs from "./FAQ/faq.jsx";
+import Signin from "./Signin/signin.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min';
@@ -37,6 +38,7 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/faq" element={<FAQs />} />
           <Route path="/rules" element={<Rules />} />
+          <Route path="/signin" element={<Signin />} />
           <Route path="/quiz" element={<Quiz />} />
         </Routes>
       </BrowserRouter>
