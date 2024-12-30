@@ -1,43 +1,61 @@
-import React, { useState } from "react";
-import Ques from "../assets/question.svg";
-import "./signin.css";
-import NavBar from "../Navbar/Navbar";
-import { Link } from "react-router-dom";
+import React , {useState} from 'react';
+import '../Signin/signin.css';
+import MobileNav from '../MobileNav/MobileNav.jsx';
 
-export default function Signin() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+const Signin = () =>{
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Email:", email);
-    console.log("Password:", password);
-  };
+    const [state, setState] = useState('Sign Up')
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
 
-  return (
-    <>
-    <div className="bod">
-      <div className="wrapper">
-        <h1>Login</h1>
-        <div className="input-box">
-          <input type="text" placeholder = "Email" required />
-        </div>
-        <div className="input-box">
-          <input type="password" placeholder = "Password" required />
-        </div>
-        <button type = "submit"> Sign In </button>
+    return(
+            <div className='flex items-center justify-center min-h-screen px-6 sm:px-0 bg-gradient-to-br from-blue-200 to-purple-400'>
+                <div className='bg-slate-900 p-10 rounded-lg shadow-lg w-full sm:w-96 text-indigo-300 text-md'>
+                    <h2 className="text-3xl font-semibold text-white text-center mb-3">
+                        {state === 'Sign Up' ? 'Create Account' : 'Login!'}
+                    </h2>
+                    <p className='text-center text-sm mb-6'>
+                        {state === 'Sign Up' ? 'Create your Account' : 'Login to your Account!'}
+                    </p>
 
-        <div className="register-link">
-          <p> Haven't Registered Yet ?<a href="#">Register</a></p>
-        </div>
-      </div>
-      <div className="right-side">
-        <div className="que-img">
-          <img className="girl-working" src = {Ques}/>
-        </div>
-        <div><p className="img-text"> You're Almost There !</p></div>
-      </div>
-    </div>
-    </>
-  );
+                    <form>
+
+                        {state === 'Sign Up' && (
+                        <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
+                            <input className='bg-transparent outline-none' type = "text" placeholder="Full Name" required/>
+                        </div>
+                        )}
+
+
+                        <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
+                            <input className='bg-transparent outline-none' type = "email" placeholder= "Email ID" required/>
+                        </div>
+
+
+                        <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
+                            <input className='bg-transparent outline-none' type = "password" placeholder= "Password" required/>
+                        </div>
+
+                        <p className='mb-4 text-indigo-500 cursor-pointer'>Forgot Password ?</p>
+
+                        <button className='w-full py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-500 text-white font-medium '>{state}</button>
+
+                    </form>
+                    
+                    {state === 'Sign Up' ? (
+                    <p className='text-gray-400 text-center text-md mt-4'>Already have and account?{' '}
+                        <span onClick={() => setState('Login')} className='text-blue-400 cursor-pointer underline'>Login Here</span>
+                    </p>
+                    ) : (
+                    <p className='text-gray-400 text-center text-md mt-4'>Don't have and account?{' '}
+                        <span onClick={() => setState('Sign Up')} className='text-blue-400 cursor-pointer underline'>Sign Up</span>
+                    </p>
+                )}
+
+                </div>
+            </div>
+    )
 }
+
+export default Signin

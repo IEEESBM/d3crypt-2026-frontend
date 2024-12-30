@@ -28,18 +28,38 @@
   font-weight: 350;
   font-size: 16px;
   line-height: 24px;
-  /* or 150% */
-
   color: #9c9c9c;
 }
-.accordion-body {
-  background-color: #292929;
-  border: none;
-  color: white;
+
+/* Make these selectors more specific and add !important */
+.accordion-collapse,
+.accordion-collapse.show,
+.accordion-collapse.collapsing {
+  background-color: #292929 !important;
 }
+
+.accordion-body,
+.accordion-collapse .accordion-body,
+.accordion-collapse.show .accordion-body,
+.accordion-collapse.collapsing .accordion-body {
+  background-color: #292929 !important;
+  border: none !important;
+  color: white !important;
+  transition: all 100000s ease-in-out !important;
+}
+
+/* Target the transition states specifically */
+.accordion-collapse.collapsing,
+.accordion-collapse.collapse,
+.accordion-collapse.show {
+  transition: all 0.3s ease-in-out !important;
+  background-color: #292929 !important;
+}
+
 .accordion-button:after {
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !important;
 }
+
 #acc {
   font-family: Avenir LT Std;
   font-style: normal;
@@ -58,4 +78,21 @@
 
 #accordion-item::focus {
   outline: none;
+}
+
+/* Add these new rules to handle Bootstrap's collapse transitions */
+.collapse:not(.show) {
+  background-color: #292929 !important;
+}
+
+.collapsing {
+  background-color: #292929 !important;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease !important;
+}
+
+/* Force white text throughout transition */
+.accordion-body * {
+  color: white !important;
 }
