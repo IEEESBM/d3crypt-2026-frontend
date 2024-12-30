@@ -1,6 +1,8 @@
 import React , {useState} from 'react';
 import '../Signin/signin.css';
 import MobileNav from '../MobileNav/MobileNav.jsx';
+import { Link } from 'react-router-dom';
+import ResetPassword from './ResetPassword.jsx';
 
 const Signin = () =>{
 
@@ -37,7 +39,7 @@ const Signin = () =>{
                             <input className='bg-transparent outline-none' type = "password" placeholder= "Password" required/>
                         </div>
 
-                        <p className='mb-4 text-indigo-500 cursor-pointer'>Forgot Password ?</p>
+                        <Link to={'/reset-password'}><p className='mb-4 text-indigo-500 cursor-pointer'>Forgot Password ?</p></Link>
 
                         <button className='w-full py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-500 text-white font-medium '>{state}</button>
 
