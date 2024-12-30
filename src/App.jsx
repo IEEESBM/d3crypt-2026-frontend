@@ -14,6 +14,7 @@ import Signin from "./Signin/signin.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min';
+import ResetPassword from "./Signin/ResetPassword.jsx"
 
 
 function LandingPage() {
@@ -40,6 +41,7 @@ function App() {
           <Route path="/rules" element={<Rules />} />
           <Route path="/signin" element={<Signin />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/reset-password" element={<ResetPassword/>} />
         </Routes>
       </BrowserRouter>
     </div>
