@@ -78,8 +78,8 @@ export default function Contact() {
           {/* <img src={ig_logo} className="footer-icon" /> */}
           <a
             href="
-       mailto:info@ieeesbm.com 
-        "
+           mailto:info@ieeesbm.com 
+            "
             target={"_blank"}
           >
             <SiMinutemailer className="footer-icon" />

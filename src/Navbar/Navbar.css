@@ -33,7 +33,7 @@
   font-family: "Roboto";
   display: flex;
   align-items: center;
-  left: 6%;
+  left: 10%;
   top:0.8%;
   scale: 1.2;
   width: 1fr;
@@ -47,11 +47,12 @@
   width: 5.8rem;
   scale: 1.6;
 }
+
 .nav-crypt-2 {
   font-family: "Avenir";
   font-style: normal;
   position: absolute;
-  top: 27%;
+  top: 25%;
   left: 97%;
   font-weight: 750;
   font-size: 3rem;

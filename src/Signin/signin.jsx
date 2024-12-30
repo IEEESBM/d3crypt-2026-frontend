@@ -1,8 +1,6 @@
 import React , {useState} from 'react';
 import '../Signin/signin.css';
 import MobileNav from '../MobileNav/MobileNav.jsx';
-import logo from '../assets/logo.svg';
-import { Link } from "react-router-dom";
 
 const Signin = () =>{
 
@@ -25,30 +23,22 @@ const Signin = () =>{
 
                         {state === 'Sign Up' && (
                         <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
-                            <input 
-                            onChange = {e => setName(e.target.value)} 
-                            value = {name}
-                            className='bg-transparent outline-none' type = "text" placeholder="Full Name" required/>
+                            <input className='bg-transparent outline-none' type = "text" placeholder="Full Name" required/>
                         </div>
                         )}
 
 
                         <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
-                            <input
-                            onChange = {e => setEmail(e.target.value)} 
-                            value = {email}
-                            className='bg-transparent outline-none' type = "email" placeholder= "Email ID" required/>
+                            <input className='bg-transparent outline-none' type = "email" placeholder= "Email ID" required/>
                         </div>
 
 
                         <div className='mb-4 flex items-center gap-3 w-full px-5 py-2.5 rounded-full bg-[#333A5C]'>
-                            <input
-                            onChange = {e => setPassword(e.target.value)} 
-                            value = {password}
-                            className='bg-transparent outline-none' type = "password" placeholder= "Password" required/>
+                            <input className='bg-transparent outline-none' type = "password" placeholder= "Password" required/>
                         </div>
 
-                        <Link to={"/reset-password"}><p className='mb-4 text-indigo-500 cursor-pointer'>Forgot Password ?</p></Link>
+                        <p className='mb-4 text-indigo-500 cursor-pointer'>Forgot Password ?</p>
+
                         <button className='w-full py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-500 text-white font-medium '>{state}</button>
 
                     </form>
