@@ -70,7 +70,7 @@ export default function Contact() {
             href="https://www.linkedin.com/company/ieee-student-branch-manipal/"
             target={"_blank"}
           >
-            <SiLinkedin className="footer-icon" />
+            <SiLinkedin className="f-icon" />
           </a>
           {/* <AiFillTwitterCircle className="footer-icon" /> */}
           {/* <img src={fb_logo} className="footer-icon" /> */}
