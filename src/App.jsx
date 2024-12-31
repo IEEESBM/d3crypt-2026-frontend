@@ -33,6 +33,7 @@ function App() {
   return (
     <div className="app-container">
         <Navbar />
+        <MobileNav/>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/faq" element={<FAQs />} />

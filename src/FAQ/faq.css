@@ -3,6 +3,10 @@
   src: url("../../assets/fonts/AvenirLTStd-Black.otf");
 }
 
+.app-container{
+  background-color: #002a3a ;
+}
+
 .rules-container {
   background-color: #002a3a;
   min-height: calc(100vh - 90px);
