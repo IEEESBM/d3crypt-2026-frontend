@@ -7,7 +7,7 @@ import { AppContent } from '../context/AppContext.jsx';
 import axios from 'axios';
 
 const Signin = () => {
-    const { backendUrl, setIsLoggedin } = useContext(AppContent);
+    const { backendUrl, setIsLoggedin , getUserData} = useContext(AppContent);
     const navigate = useNavigate();
 
     const [state, setState] = useState('Sign Up');
@@ -32,6 +32,7 @@ const Signin = () => {
 
                 if (data.success) {
                     setIsLoggedin(true);
+                    getUserData();
                     navigate('/');
                 } else {
                     setError(data.message || 'Registration failed');
@@ -44,6 +45,7 @@ const Signin = () => {
 
                 if (data.success) {
                     setIsLoggedin(true);
+                    getUserData();
                     navigate('/');
                 } else {
                     setError(data.message || 'Login failed');
@@ -71,7 +73,7 @@ const Signin = () => {
                 </p>
 
                 {/*Display Error Message */}
-                
+
                 {error && (
                     <div className="mb-6 p-4 rounded-lg bg-red-500/10 text-red-500 text-base text-center">
                         {error}
