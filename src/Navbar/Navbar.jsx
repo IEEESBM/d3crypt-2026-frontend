@@ -1,18 +1,20 @@
-import { React, useEffect, useState } from "react";
+import { React, useEffect, useState , useContext} from "react";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import logo from "../assets/logo.svg";
 import axios from "axios";
+import { AppContent } from "../context/AppContext";
 
 export default function NavBar() {
   // const { isLoggedIn } = useSelector((state) => state.signUp);
-  const isLoggedIn = false;
+  const {isLoggedin, setIsLoggedin}  = useContext(AppContent);
   var [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
   );
   function handleLogout() {
     //implement logout - clear cookies
+    setIsLoggedin(false);
   }
 
   const [visible, setVisible] = useState(false);
@@ -47,7 +49,7 @@ export default function NavBar() {
             </a>
           </div>
         </div>
-        {isLoggedIn ? (
+        {isLoggedin ? (
           <>
             <div className="isLoggedin">
               <Link to={"/quiz"}>

@@ -32,7 +32,6 @@ function LandingPage() {
 function App() {
   return (
     <div className="app-container">
-      <BrowserRouter>
         <Navbar />
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -42,7 +41,6 @@ function App() {
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/reset-password" element={<ResetPassword/>}/>
         </Routes>
-      </BrowserRouter>
     </div>
   );
 }
