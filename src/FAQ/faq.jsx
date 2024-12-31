@@ -1,5 +1,6 @@
 import React from "react";
 import "./FAQ.css";
+import MobileNav from "../MobileNav/MobileNav.jsx";
 
 export default function FAQs() {
   return (

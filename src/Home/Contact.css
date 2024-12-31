@@ -226,6 +226,17 @@
     scale: 1.2;
   }
 
+  .f-icon{
+    margin: 0px -5px;
+    margin-top: 190px;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    border: none;
+    scale: 1.2;   
+  }
+
   .footer-c {
     position: absolute;
     height: 250px;
