@@ -1,4 +1,4 @@
-import { React, useEffect, useState , useContext} from "react";
+import { React, useEffect, useState, useContext } from "react";
 import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { AiOutlineArrowRight } from "react-icons/ai";
@@ -7,17 +7,59 @@ import axios from "axios";
 import { AppContent } from "../context/AppContext";
 
 export default function NavBar() {
-  // const { isLoggedIn } = useSelector((state) => state.signUp);
-  const {isLoggedin, setIsLoggedin}  = useContext(AppContent);
-  var [imgsrc, setImgsrc] = useState(
+  const { isLoggedin, setIsLoggedin, getUserData } = useContext(AppContent);
+  const [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
   );
+  const [visible, setVisible] = useState(false);
+
+  // Add click outside listener
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      // Check if the click was outside both the profile image and dropdown
+      const profileImg = document.querySelector('.nav-profile');
+      const dropdownDiv = document.querySelector('.hover-div');
+      
+      if (profileImg && dropdownDiv) {
+        if (!profileImg.contains(event.target) && !dropdownDiv.contains(event.target)) {
+          setVisible(false);
+        }
+      }
+    };
+
+    // Add the event listener
+    document.addEventListener('click', handleClickOutside);
+
+    // Cleanup
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, []);
+
+  // Check login state when component mounts
+  useEffect(() => {
+    const storedLoginState = localStorage.getItem('isLoggedin');
+    if (storedLoginState === 'true') {
+      setIsLoggedin(true);
+    }
+  }, []);
+
   function handleLogout() {
-    //implement logout - clear cookies
     setIsLoggedin(false);
+    localStorage.removeItem('isLoggedin');
+    window.location.reload();
   }
 
-  const [visible, setVisible] = useState(false);
+  // Update localStorage whenever isLoggedin changes
+  useEffect(() => {
+    localStorage.setItem('isLoggedin', isLoggedin);
+  }, [isLoggedin]);
+
+  const toggleDropdown = (event) => {
+    event.stopPropagation(); // Prevent click from immediately triggering document click handler
+    setVisible(!visible);
+  };
+
   return (
     <>
       <div className="nav-container">
@@ -34,14 +76,14 @@ export default function NavBar() {
             </a>
           </div>
           <div className="nav-item">
-          <Link to={"/faq"} id="nav-link">
-            FAQ
-          </Link>
+            <Link to={"/faq"} id="nav-link">
+              FAQ
+            </Link>
           </div>{" "}
           <div className="nav-item">
-          <Link to={"/rules"} id="nav-link">
-            Rules
-          </Link>
+            <Link to={"/rules"} id="nav-link">
+              Rules
+            </Link>
           </div>
           <div className="nav-item">
             <a id="nav-link" href="/#contact">
@@ -55,50 +97,31 @@ export default function NavBar() {
               <Link to={"/quiz"}>
                 <button className="comp-btn">
                   <span className="comp">Head over to the competition</span>
-                  {/* <div className="overlay"></div> */}
+                  <div className="overlay"></div>
                 </button>
               </Link>
-
               <img
-                onMouseOver={() => {
-                  setVisible(true);
-                }}
+                onClick={toggleDropdown}
                 className="nav-profile"
                 src={imgsrc}
               />
             </div>
-
-            {/* <button className="login-btn" onClick={handleLogout}>
-            <span className="login">Logout</span>
-            <AiOutlineArrowRight className="right-arrow" />
-          </button> */}
           </>
         ) : (
           <>
-            {/* <Link to={"/register"}> */}
-            <button className="register-btn">
-              <span className="register">Register</span>
-            </button>
-            {/* </Link> */}
-
-          <Link to={"/signin"}>
-            <button className="login-btn">
-              <span className="login">Sign in</span>
-              <AiOutlineArrowRight className="right-arrow" />
-            </button>
-          </Link>
+            <Link to={"/signin"}>
+              <button className="login-btn">
+                <span className="login">Sign in</span>
+                <AiOutlineArrowRight className="right-arrow" />
+              </button>
+            </Link>
           </>
         )}
       </div>
       {visible && (
         <div
           className="hover-div"
-          onMouseOver={() => {
-            setVisible(true);
-          }}
-          onMouseLeave={() => {
-            setVisible(false);
-          }}
+          onClick={(e) => e.stopPropagation()} // Prevent clicks inside dropdown from closing it
         >
           <a className="hover-item" href={"/user-profile"}>
             Profile
