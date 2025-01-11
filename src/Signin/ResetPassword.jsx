@@ -65,28 +65,9 @@ const ResetPassword = () => {
 
   const onSubmitOtp = async (e) => {
     e.preventDefault();
-    setError('');
-    setLoading(true);
-    
-    try {
-      const otpValue = inputRefs.current.map(input => input.value).join('');
-      setOtp(otpValue);
-      
-      const { data } = await axios.post(`${backendUrl}/api/auth/verify-otp`, {
-        email,
-        otp: otpValue
-      });
-
-      if (data.success) {
-        setIsOtpSubmitted(true);
-      } else {
-        setError(data.message);
-      }
-    } catch (error) {
-      setError(error.response?.data?.message || 'Invalid OTP. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    const otpArray = inputRefs.current.map(e => e.value)
+    setOtp(otpArray.join(''))
+    setIsOtpSubmitted(true)
   };
 
   const onSubmitNewPassword = async (e) => {
