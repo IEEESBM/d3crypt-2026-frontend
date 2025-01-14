@@ -5,6 +5,8 @@ import insta from "../assets/instagram.svg";
 import net from "../assets/net.svg";
 import logo from "../assets/ieee_logo.svg";
 import youtube from "../assets/youtube.svg";
+import NavBar from "../Navbar/Navbar";
+import { AppContent } from "../context/AppContext";
 
 // import ig_logo from "../../assets/Instagram_Icon.svg";
 // import twitter_logo from "../../assets/Twitter_Icon.svg";
@@ -70,7 +72,7 @@ export default function Contact() {
             href="https://www.linkedin.com/company/ieee-student-branch-manipal/"
             target={"_blank"}
           >
-            <SiLinkedin className="footer-icon" />
+            <SiLinkedin className="f-icon" />
           </a>
           {/* <AiFillTwitterCircle className="footer-icon" /> */}
           {/* <img src={fb_logo} className="footer-icon" /> */}
@@ -78,8 +80,8 @@ export default function Contact() {
           {/* <img src={ig_logo} className="footer-icon" /> */}
           <a
             href="
-       mailto:info@ieeesbm.com 
-        "
+           mailto:info@ieeesbm.com 
+            "
             target={"_blank"}
           >
             <SiMinutemailer className="footer-icon" />

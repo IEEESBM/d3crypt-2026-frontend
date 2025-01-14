@@ -1,49 +1,46 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useContext } from "react";
 import "./MobileNav.css";
 import logo from "../assets/logo.svg";
 import { Link } from "react-router-dom";
+import { AppContent } from '../context/AppContext.jsx';
 
 export default function MobileNavbar() {
-  var token = localStorage.getItem("jwt");
+  const { isLoggedin, setIsLoggedin } = useContext(AppContent);
+  const [visible, setVisible] = useState(false);
+  const [imgsrc, setImgsrc] = useState(
+    "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
+  );
 
   function handleLogout() {
-    //implement logout - clear cookies
+    setIsLoggedin(false);
+    // Add any additional logout logic here
   }
-  const [visible, setVisible] = useState(false);
 
   function toggleClass() {
-    var div = document.getElementById("nav-icon2");
+    const div = document.getElementById("nav-icon2");
     div.classList.toggle("open");
     if (!div.classList.contains("open")) {
       div.style.position = "absolute";
     }
     document.querySelector(".slidenavbar").classList.toggle("slide");
-
-    // div.id.toggle("fixed");
     if (div.classList.contains("open")) {
       div.style.position = "fixed";
     }
   }
 
-  var [imgsrc, setImgsrc] = useState(
-    "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
-  );
-
   return (
     <>
       <nav className="mobilenavbar">
-        {token ? (
+        {isLoggedin ? (
           <img
-            onMouseOver={() => {
-              setVisible(true);
-            }}
+            onMouseOver={() => setVisible(true)}
             className="nav-profile2"
             src={imgsrc}
+            alt="Profile"
           />
         ) : (
           <div></div>
         )}
-
         <div id="nav-icon2" onClick={toggleClass}>
           <span></span>
           <span></span>
@@ -53,57 +50,57 @@ export default function MobileNavbar() {
           <span></span>
         </div>
       </nav>
-
       <div className="slidenavbar">
         <div className="mobile-c">
-          <img src={logo} className="mobile-logo"></img>
-          <span className="mobile-span">CRYPT</span>
+          <Link to="/">
+            <img src={logo} className="mobile-logo" alt="Logo" />
+            <span className="mobile-span">CRYPT</span>
+          </Link>
         </div>
-
         <div className="list-item i-1">
-          {/* <Link className="list-link" to={"/#about"}> */}
-          <p>About</p>
-          {/* </Link> */}
+          <a className="list-link" href="/#about">
+            About
+          </a>
         </div>
         <div className="list-item">
-          {/* <Link className="list-link" to={"/faq"}> */}
-          <p>FAQ</p>
-          {/* </Link> */}
+          <Link className="list-link" to="/faq">
+            FAQ
+          </Link>
         </div>
         <div className="list-item">
-          {/* <Link className="list-link" to={"/rules"}> */}
-          <p>Rules</p>
-          {/* </Link> */}
+          <Link className="list-link" to="/rules">
+            Rules
+          </Link>
         </div>
-
         <div className="list-item">
-          <a id="nav-link" href="#contact">
+          <a className="list-link" href="/#contact">
             Contact
           </a>
         </div>
-        {token ? (
+        {isLoggedin ? (
           <div className="btn-c">
-            {/* <Link to={"/competition"}> */}
-            <button className="reg-button">
-              Competition<div className="overlay"></div>
-            </button>
-            {/* </Link> */}
+            <Link to="/quiz">
+              <button className="reg-button">
+                Competition
+                <div className="overlay"></div>
+              </button>
+            </Link>
           </div>
         ) : (
           <>
             <div className="btn-c">
-              {/* <Link to={"/register"}> */}
               <button className="reg-button">
-                Register<div className="overlay"></div>
+                Register
+                <div className="overlay"></div>
               </button>
-              {/* </Link> */}
             </div>
             <div className="btn-c">
-              {/* <Link to={"/signin"}> */}
-              <button className="log-button">
-                Sign in<div className="overlay"></div>
-              </button>
-              {/* </Link> */}
+              <Link to="/signin">
+                <button className="log-button">
+                  Sign in
+                  <div className="overlay"></div>
+                </button>
+              </Link>
             </div>
           </>
         )}
@@ -111,24 +108,15 @@ export default function MobileNavbar() {
       {visible && (
         <div
           className="hover-div2"
-          onMouseOver={() => {
-            setVisible(true);
-          }}
-          onMouseLeave={() => {
-            setVisible(false);
-          }}
+          onMouseOver={() => setVisible(true)}
+          onMouseLeave={() => setVisible(false)}
         >
-          <a className="hover-item2" href={"/user-profile"}>
+          <Link className="hover-item2" to="/user-profile">
             Profile
-          </a>
-          <a
-            className="hover-item2"
-            onClick={() => {
-              handleLogout();
-            }}
-          >
+          </Link>
+          <button className="hover-item2" onClick={handleLogout}>
             Logout
-          </a>
+          </button>
         </div>
       )}
     </>
