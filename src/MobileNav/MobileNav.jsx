@@ -2,10 +2,10 @@ import React, { useState, useContext } from "react";
 import "./MobileNav.css";
 import logo from "../assets/logo.svg";
 import { Link } from "react-router-dom";
-import { AppContent } from '../context/AppContext.jsx';
+import { AppContext } from "../context/AppContext.jsx";
 
 export default function MobileNavbar() {
-  const { isLoggedin, setIsLoggedin } = useContext(AppContent);
+  const { isLoggedin, setIsLoggedin } = useContext(AppContext);
   const [visible, setVisible] = useState(false);
   const [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"

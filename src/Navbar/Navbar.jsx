@@ -3,11 +3,10 @@ import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import logo from "../assets/logo.svg";
-import axios from "axios";
-import { AppContent } from "../context/AppContext";
+import { AppContext } from "../context/AppContext";
 
 export default function NavBar() {
-  const { isLoggedin, setIsLoggedin, getUserData } = useContext(AppContent);
+  const { isLoggedin, setIsLoggedin, getUserData } = useContext(AppContext);
   const [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
   );
@@ -17,42 +16,45 @@ export default function NavBar() {
   useEffect(() => {
     const handleClickOutside = (event) => {
       // Check if the click was outside both the profile image and dropdown
-      const profileImg = document.querySelector('.nav-profile');
-      const dropdownDiv = document.querySelector('.hover-div');
-      
+      const profileImg = document.querySelector(".nav-profile");
+      const dropdownDiv = document.querySelector(".hover-div");
+
       if (profileImg && dropdownDiv) {
-        if (!profileImg.contains(event.target) && !dropdownDiv.contains(event.target)) {
+        if (
+          !profileImg.contains(event.target) &&
+          !dropdownDiv.contains(event.target)
+        ) {
           setVisible(false);
         }
       }
     };
 
     // Add the event listener
-    document.addEventListener('click', handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
 
     // Cleanup
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
     };
   }, []);
 
   // Check login state when component mounts
   useEffect(() => {
-    const storedLoginState = localStorage.getItem('isLoggedin');
-    if (storedLoginState === 'true') {
+    const storedLoginState = localStorage.getItem("isLoggedin");
+    if (storedLoginState === "true") {
       setIsLoggedin(true);
     }
   }, []);
 
   function handleLogout() {
     setIsLoggedin(false);
-    localStorage.removeItem('isLoggedin');
+    localStorage.removeItem("isLoggedin");
     window.location.reload();
   }
 
   // Update localStorage whenever isLoggedin changes
   useEffect(() => {
-    localStorage.setItem('isLoggedin', isLoggedin);
+    localStorage.setItem("isLoggedin", isLoggedin);
   }, [isLoggedin]);
 
   const toggleDropdown = (event) => {

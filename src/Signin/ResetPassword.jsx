@@ -1,19 +1,16 @@
-import React, { useContext, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AppContent } from '../context/AppContext';
-import axios from 'axios';
+import React, { useContext, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
-  const { backendUrl } = useContext(AppContent);
-  axios.defaults.withCredentials = true;
 
-  const [email, setEmail] = useState('');
-  const [newPassword, setNewPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [isEmailSent, setIsEmailSent] = useState(false);
   const [isOtpSubmitted, setIsOtpSubmitted] = useState(false);
-  const [otp, setOtp] = useState('');
-  const [error, setError] = useState('');
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const inputRefs = useRef([]);
@@ -26,15 +23,15 @@ const ResetPassword = () => {
   };
 
   const handleKeyDown = (e, index) => {
-    if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+    if (e.key === "Backspace" && e.target.value === "" && index > 0) {
       inputRefs.current[index - 1].focus();
     }
   };
 
   const handlePaste = (e) => {
     e.preventDefault();
-    const paste = e.clipboardData.getData('text');
-    const pasteArray = paste.split('');
+    const paste = e.clipboardData.getData("text");
+    const pasteArray = paste.split("");
     pasteArray.forEach((char, index) => {
       if (inputRefs.current[index]) {
         inputRefs.current[index].value = char;
@@ -47,17 +44,19 @@ const ResetPassword = () => {
 
   const onSubmitEmail = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
     try {
-      const { data } = await axios.post(`${backendUrl}/api/auth/send-reset-otp`, { email });
+      const { data } = await axios.post(`/auth/send-reset-otp`, { email });
       if (data.success) {
         setIsEmailSent(true);
       } else {
         setError(data.message);
       }
     } catch (error) {
-      setError(error.response?.data?.message || 'Failed to send OTP. Please try again.');
+      setError(
+        error.response?.data?.message || "Failed to send OTP. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -65,30 +64,33 @@ const ResetPassword = () => {
 
   const onSubmitOtp = async (e) => {
     e.preventDefault();
-    const otpArray = inputRefs.current.map(e => e.value)
-    setOtp(otpArray.join(''))
-    setIsOtpSubmitted(true)
+    const otpArray = inputRefs.current.map((e) => e.value);
+    setOtp(otpArray.join(""));
+    setIsOtpSubmitted(true);
   };
 
   const onSubmitNewPassword = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
-    
+
     try {
-      const { data } = await axios.post(`${backendUrl}/api/auth/reset-password`, {
+      const { data } = await axios.post(`/auth/reset-password`, {
         email,
         otp,
-        newPassword
+        newPassword,
       });
-      
+
       if (data.success) {
-        navigate('/signin');
+        navigate("/signin");
       } else {
         setError(data.message);
       }
     } catch (error) {
-      setError(error.response?.data?.message || 'Failed to reset password. Please try again.');
+      setError(
+        error.response?.data?.message ||
+          "Failed to reset password. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -103,7 +105,10 @@ const ResetPassword = () => {
       )}
 
       {!isEmailSent && (
-        <form onSubmit={onSubmitEmail} className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg">
+        <form
+          onSubmit={onSubmitEmail}
+          className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg"
+        >
           <h1 className="text-white text-2xl font-semibold text-center mb-4">
             Reset Password
           </h1>
@@ -116,7 +121,7 @@ const ResetPassword = () => {
               placeholder="Email ID"
               className="bg-transparent outline-none text-white w-full"
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
               required
             />
@@ -126,13 +131,16 @@ const ResetPassword = () => {
             disabled={loading}
             className="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-indigo-900 text-white rounded-full mt-3 disabled:opacity-50"
           >
-            {loading ? 'Sending...' : 'Submit'}
+            {loading ? "Sending..." : "Submit"}
           </button>
         </form>
       )}
 
       {!isOtpSubmitted && isEmailSent && (
-        <form onSubmit={onSubmitOtp} className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg">
+        <form
+          onSubmit={onSubmitOtp}
+          className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg"
+        >
           <h1 className="text-white text-2xl font-semibold text-center mb-4">
             Password Reset OTP
           </h1>
@@ -140,32 +148,37 @@ const ResetPassword = () => {
             Enter 6 digit code sent to your email
           </p>
           <div className="flex justify-center gap-4 mb-8" onPaste={handlePaste}>
-            {Array(6).fill(0).map((_, index) => (
-              <input
-                type="text"
-                maxLength="1"
-                key={index}
-                required
-                className="w-14 h-14 bg-[#333A5C] text-white text-center text-xl rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                ref={el => inputRefs.current[index] = el}
-                onInput={(e) => handleInput(e, index)}
-                onKeyDown={(e) => handleKeyDown(e, index)}
-                disabled={loading}
-              />
-            ))}
+            {Array(6)
+              .fill(0)
+              .map((_, index) => (
+                <input
+                  type="text"
+                  maxLength="1"
+                  key={index}
+                  required
+                  className="w-14 h-14 bg-[#333A5C] text-white text-center text-xl rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  ref={(el) => (inputRefs.current[index] = el)}
+                  onInput={(e) => handleInput(e, index)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
+                  disabled={loading}
+                />
+              ))}
           </div>
           <button
             type="submit"
             disabled={loading}
             className="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-indigo-900 text-white rounded-full disabled:opacity-50"
           >
-            {loading ? 'Verifying...' : 'Submit'}
+            {loading ? "Verifying..." : "Submit"}
           </button>
         </form>
       )}
 
       {isOtpSubmitted && isEmailSent && (
-        <form onSubmit={onSubmitNewPassword} className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg">
+        <form
+          onSubmit={onSubmitNewPassword}
+          className="bg-slate-900 p-12 rounded-lg shadow-xl w-full sm:w-[550px] text-indigo-300 text-lg"
+        >
           <h1 className="text-white text-2xl font-semibold text-center mb-4">
             New Password
           </h1>
@@ -178,7 +191,7 @@ const ResetPassword = () => {
               placeholder="Password"
               className="bg-transparent outline-none text-white w-full"
               value={newPassword}
-              onChange={e => setNewPassword(e.target.value)}
+              onChange={(e) => setNewPassword(e.target.value)}
               disabled={loading}
               required
             />
@@ -188,7 +201,7 @@ const ResetPassword = () => {
             disabled={loading}
             className="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-indigo-900 text-white rounded-full mt-3 disabled:opacity-50"
           >
-            {loading ? 'Resetting...' : 'Submit'}
+            {loading ? "Resetting..." : "Submit"}
           </button>
         </form>
       )}

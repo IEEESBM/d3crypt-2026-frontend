@@ -1,5 +1,5 @@
 import React from "react";
-import "./FAQ.css";
+import "./faq.css";
 import MobileNav from "../MobileNav/MobileNav.jsx";
 
 export default function FAQs() {
@@ -28,7 +28,9 @@ export default function FAQs() {
             data-bs-parent="#accordionExample"
           >
             <div className="accordion-body">
-              D3CRYPT is an online guessing game made to test your analytical aptitude. The event will be live from 6th April 6 P.M. - 8th April 6 P.M.
+              D3CRYPT is an online guessing game made to test your analytical
+              aptitude. The event will be live from 6th April 6 P.M. - 8th April
+              6 P.M.
             </div>
           </div>
         </div>
@@ -140,10 +142,14 @@ export default function FAQs() {
           >
             <div className="accordion-body">
               <p>
-                The points awarded per question differ according to the difficulty level of the question. The original points for Easy, Medium, and Hard are 100, 200, and 300.
+                The points awarded per question differ according to the
+                difficulty level of the question. The original points for Easy,
+                Medium, and Hard are 100, 200, and 300.
                 <br />
                 <br />
-                Fancy a mathematical equation? We do too. Assume the marks awarded for one question as P. The scoring system assesses your answer and then goes on to follow the below mentioned logic:
+                Fancy a mathematical equation? We do too. Assume the marks
+                awarded for one question as P. The scoring system assesses your
+                answer and then goes on to follow the below mentioned logic:
                 <br />
                 Successful in the first attempt = P.
                 <br />
@@ -155,7 +161,12 @@ export default function FAQs() {
                 <br />
                 Got 3 consecutive answers right? Score a 20 point bonus.
                 <br />
-                If you are stuck on a question and cannot figure out the answer using the clues given, you can also opt for hints. In total, you will be allowed to sneak a peek at 2 hints for a question. However, beware! Using hints deducts points from your total score. Opting for hints will cost you 30 points and 50 points on each consecutive hint.
+                If you are stuck on a question and cannot figure out the answer
+                using the clues given, you can also opt for hints. In total, you
+                will be allowed to sneak a peek at 2 hints for a question.
+                However, beware! Using hints deducts points from your total
+                score. Opting for hints will cost you 30 points and 50 points on
+                each consecutive hint.
               </p>
             </div>
           </div>
@@ -182,7 +193,9 @@ export default function FAQs() {
             data-bs-parent="#accordionExample"
           >
             <div className="accordion-body">
-              No, your progress in the event will be continuously recorded, which allows you to stop, take a break and resume attempting the questions from where you had left.
+              No, your progress in the event will be continuously recorded,
+              which allows you to stop, take a break and resume attempting the
+              questions from where you had left.
             </div>
           </div>
         </div>

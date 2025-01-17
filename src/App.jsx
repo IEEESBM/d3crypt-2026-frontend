@@ -12,9 +12,13 @@ import Rules from "./Rules/rules.jsx";
 import FAQs from "./FAQ/faq.jsx";
 import Signin from "./Signin/signin.jsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min';
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min";
 import ResetPassword from "./Signin/ResetPassword.jsx";
+import axios from "axios";
+
+axios.defaults.baseURL = "http://localhost:4000/api";
+axios.defaults.withCredentials = true;
 
 function LandingPage() {
   return (
@@ -32,16 +36,16 @@ function LandingPage() {
 function App() {
   return (
     <div className="app-container">
-        <Navbar />
-        <MobileNav/>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/faq" element={<FAQs />} />
-          <Route path="/rules" element={<Rules />} />
-          <Route path="/signin" element={<Signin />} />
-          <Route path="/quiz" element={<Quiz />} />
-          <Route path="/reset-password" element={<ResetPassword/>}/>
-        </Routes>
+      <Navbar />
+      <MobileNav />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/faq" element={<FAQs />} />
+        <Route path="/rules" element={<Rules />} />
+        <Route path="/signin" element={<Signin />} />
+        <Route path="/quiz" element={<Quiz />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+      </Routes>
     </div>
   );
 }
