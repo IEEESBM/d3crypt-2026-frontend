@@ -5,6 +5,22 @@
   animation: fadeIn 1s ease-in-out;
   max-width: 100rem;
   margin: auto;
+  padding-bottom: 8rem;
+}
+
+.start-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeIn 1s ease-in-out;
+  max-width: 100rem;
+  margin: auto;
+  height: calc(100vh - 9rem);
+  color: #fff;
+  font-size: 1.2rem;
+  padding: 8rem 0;
 }
 
 @keyframes fadeIn {
@@ -19,15 +35,16 @@
 }
 
 .score-header {
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   width: 100%;
 }
 
 .challenge-name {
-  font-size: 3.2rem;
+  font-size: 2rem;
   color: #4caf50;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   text-align: center;
+  margin-top: 1.6rem;
 }
 
 .score-attempts-container {

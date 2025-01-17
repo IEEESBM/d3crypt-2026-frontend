@@ -6,7 +6,7 @@ import net from "../assets/net.svg";
 import logo from "../assets/ieee_logo.svg";
 import youtube from "../assets/youtube.svg";
 import NavBar from "../Navbar/Navbar";
-import { AppContent } from "../context/AppContext";
+import { AppContext } from "../context/AppContext";
 
 // import ig_logo from "../../assets/Instagram_Icon.svg";
 // import twitter_logo from "../../assets/Twitter_Icon.svg";
