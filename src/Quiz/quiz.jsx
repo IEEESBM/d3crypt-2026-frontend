@@ -179,7 +179,7 @@ function Quiz() {
               {images.map((image, index) => (
                 <img
                   key={index}
-                  src={`/images/${image}.jpeg`}
+                  src={`/images/${image}.jpg`}
                   alt={`Quiz ${index}`}
                   className="quiz-image"
                 />
@@ -253,11 +253,10 @@ function Quiz() {
               Examples of valid answers:
               <ul>
                 <li>
-                  "The Lion King", "THE LION KING", "the lion king", "The lion
-                  king".
-                </li>
-                <li>"Breaking Bad", "BREAKING BAD", "breaking bad".</li>
-                <li>"3 Idiots", "Three Idiots", "THREE IDIOTS".</li>
+                "Ocean Breeze", "OCEAN BREEZE", "ocean breeze", "Ocean
+                  breeze".</li>
+                <li>"Golden Hour", "GOLDEN HOUR", "golden hour".</li>
+                <li>"7 Wonders", "7 wonders", "7 WONDERS" ,"SEVEN WONDERS" , "seven wonders" ,"Seven Wonders".</li>
               </ul>
             </li>
             <li>
