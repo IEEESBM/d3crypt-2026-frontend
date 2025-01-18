@@ -17,7 +17,8 @@ import "bootstrap/dist/js/bootstrap.bundle.min";
 import ResetPassword from "./Signin/ResetPassword.jsx";
 import axios from "axios";
 
-axios.defaults.baseURL = process.env.BACKEND_BASE_URL;
+axios.defaults.baseURL = `${process.env.BACKEND_BASE_URL}/api`;
+// axios.defaults.baseURL = "http://localhost:4000/api";
 axios.defaults.withCredentials = true;
 
 function LandingPage() {
