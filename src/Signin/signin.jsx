@@ -4,6 +4,7 @@ import logo from "../assets/logo.svg";
 import { Link, useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext.jsx";
 import axios from "axios";
+import Loader from "../Loader.jsx";
 
 const Signin = () => {
   const { setIsLoggedin, getUserData } = useContext(AppContext);
@@ -14,12 +15,14 @@ const Signin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     setError("");
 
     try {
+      setIsLoading(true);
       if (state === "Sign Up") {
         const { data } = await axios.post("/auth/register", {
           name,
@@ -56,6 +59,8 @@ const Signin = () => {
       } else {
         setError("An error occurred. Please try again.");
       }
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -121,8 +126,9 @@ const Signin = () => {
             </p>
           </Link>
 
-          <button className="w-full py-4 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white font-medium text-lg hover:from-indigo-600 hover:to-indigo-700 transition-all duration-200">
+          <button className="w-full py-4 rounded-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white font-medium text-lg hover:from-indigo-600 hover:to-indigo-700 transition-all duration-200 flex items-stretch justify-center gap-2">
             {state}
+            {isLoading && <Loader size={20} />}
           </button>
         </form>
 
