@@ -4,6 +4,8 @@ import Popup from "./popup.jsx";
 import axios from "axios";
 import { AppContext } from "../context/AppContext.jsx";
 import QuizEndCard from "./quizEndCard.jsx";
+import Loader from "../Loader.jsx";
+import toast, { Toaster } from "react-hot-toast";
 
 function Quiz() {
   const [images, setImages] = useState([]);
@@ -19,6 +21,10 @@ function Quiz() {
   const [questionScore, setQuestionScore] = useState(0);
   const [isLast, setIsLast] = useState(false);
   const [quizEnd, setQuizEnd] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingNextSubmit, setIsLoadingNextSubmit] = useState(false);
+  const [isLoadingSkip, setIsLoadingSkip] = useState(false);
+  const [isLoadingHint, setIsLoadingHint] = useState(false);
 
   const { userData, getUserData } = useContext(AppContext);
 
@@ -26,12 +32,13 @@ function Quiz() {
     if (!userData) {
       getUserData();
     }
-  }, []);
+  }, [userData, getUserData]);
 
   const handleStart = async () => {
+    setIsLoading(true);
     const response = await axios.get("/question/start");
+    setIsLoading(false);
     const imagesArray = response.data.question.images;
-    console.log(response.data);
     setImages(imagesArray);
     setChallengeNo(response.data.question.order);
     setChallengeDifficulty(response.data.question.Difficulty);
@@ -39,10 +46,16 @@ function Quiz() {
     setScore(response.data.totalScore);
     setAttempts(response.data.scoreRecord[0]?.attempts);
     setIsLast(response.data.question.isLast);
+    setHints(response.data.hints);
   };
 
   const handleNext = async () => {
     try {
+      if (answer === "") {
+        toast("Please enter your answer");
+        return;
+      }
+      setIsLoadingNextSubmit(true);
       const response = await axios.post(`/question/next/${challengeNo}`, {
         questionId: questionId,
         userAnswer: answer,
@@ -56,6 +69,9 @@ function Quiz() {
         question === questionId ? response.data.scoreRecord.attempts : 0;
 
       // Update states
+      if (response.data.nextQuestion.order !== challengeNo) {
+        setHints([]);
+      }
       setImages(imagesArray);
       setScore(score);
       setAttempts(attempts);
@@ -71,28 +87,37 @@ function Quiz() {
       console.log("questions:", question);
     } catch (error) {
       console.error("Error fetching images:", error);
+    } finally {
+      setIsLoadingNextSubmit(false);
     }
   };
 
   const handleSkip = async () => {
     try {
+      setIsLoadingSkip(true);
       const response = await axios.post(`/question/skip/${challengeNo}`, {
         questionId: questionId,
       });
 
       // Extract the data from the response
-      const imagesArray = response.data.nextQuestion.images;
-      const question = response.data.nextQuestion._id;
+      const imagesArray = response.data.nextQuestion?.images;
+      const question = response.data.nextQuestion?._id;
       const attempts =
         question === questionId ? response.data.scoreRecord.attempts : 0;
 
+      if (response.data.quizEnd) {
+        setQuizEnd(true);
+        const score = response.data.totalScore;
+        setScore(score);
+      }
       // Update states
       setImages(imagesArray);
       setAttempts(attempts);
       setQuestionId(question);
-      setChallengeNo(response.data.nextQuestion.order);
-      setChallengeDifficulty(response.data.nextQuestion.Difficulty);
-      setIsLast(response.data.nextQuestion.isLast);
+      setChallengeNo(response.data.nextQuestion?.order);
+      setChallengeDifficulty(response.data.nextQuestion?.Difficulty);
+      setIsLast(response.data.nextQuestion?.isLast);
+      setHints([]);
 
       console.log("Images:", imagesArray);
       console.log("Score:", score);
@@ -100,12 +125,15 @@ function Quiz() {
       console.log("questions:", question);
     } catch (error) {
       console.error("Error fetching images:", error);
+    } finally {
+      setIsLoadingSkip(false);
     }
   };
 
   const requestHint = async () => {
     if (hints.length < 2) {
       try {
+        setIsLoadingHint(true);
         const response = await axios.post(`/question/request-hint`, {
           questionId: questionId,
         });
@@ -113,39 +141,50 @@ function Quiz() {
         if (response.data && response.data.hint) {
           const newHint = response.data.hint;
           setHints((prevHints) => [...prevHints, newHint]);
-          setQuestionScore(response.data.totalScore);
+          setScore(response.data.totalScore);
         }
       } catch (error) {
         setError(error.response?.data?.error || "Failed to fetch the hint");
+      } finally {
+        setIsLoadingHint(false);
       }
+    } else {
+      setError("You have already requested 2 hints for this question");
     }
   };
 
   const handleSubmit = async () => {
-    const response = await axios.post(`/question/submit/${challengeNo}`, {
-      questionId: questionId,
-      userAnswer: answer,
-    });
+    try {
+      setIsLoadingNextSubmit(true);
+      const response = await axios.post(`/question/submit/${challengeNo}`, {
+        questionId: questionId,
+        userAnswer: answer,
+      });
 
-    if (response.data.quizEnd) {
-      setQuizEnd(true);
-      const score = response.data.totalScore;
-      setScore(score);
-    } else {
-      const imagesArray = response.data.nextQuestion.images;
-      const score = response.data.totalScore;
-      const question = response.data.nextQuestion._id;
-      const attempts =
-        question === questionId ? response.data.scoreRecord.attempts : 0;
+      if (response.data.quizEnd) {
+        setQuizEnd(true);
+        const score = response.data.totalScore;
+        setScore(score);
+      } else {
+        const imagesArray = response.data.nextQuestion.images;
+        const score = response.data.totalScore;
+        const question = response.data.nextQuestion._id;
+        const attempts =
+          question === questionId ? response.data.scoreRecord.attempts : 0;
 
-      setImages(imagesArray);
-      setScore(score);
-      setAttempts(attempts);
-      setQuestionId(question);
-      setChallengeNo(response.data.nextQuestion.order);
-      setChallengeDifficulty(response.data.nextQuestion.Difficulty);
-      setIsLast(response.data.nextQuestion.isLast);
-      setAnswer("");
+        setImages(imagesArray);
+        setScore(score);
+        setAttempts(attempts);
+        setQuestionId(question);
+        setChallengeNo(response.data.nextQuestion.order);
+        setChallengeDifficulty(response.data.nextQuestion.Difficulty);
+        setIsLast(response.data.nextQuestion.isLast);
+        setAnswer("");
+      }
+    } catch (error) {
+      setError(error.response?.data?.error || "Failed to submit the answer");
+    } finally {
+      setIsLoadingNextSubmit(false);
     }
   };
 
@@ -200,14 +239,26 @@ function Quiz() {
                 {hints.length === 0
                   ? "Request Hint (-30 points)"
                   : "Request Hint (-50 points)"}
+                {isLoadingHint && <Loader />}
               </button>
             </div>
           </div>
           <div className="bottom-container">
             <button onClick={handleSkip} className="skip-button">
               Skip
+              {isLoadingSkip && <Loader />}
             </button>
-            <div className="answer-container">
+            <form
+              className="answer-container"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (isLast) {
+                  handleSubmit();
+                } else {
+                  handleNext();
+                }
+              }}
+            >
               <input
                 type="text"
                 value={answer}
@@ -215,16 +266,11 @@ function Quiz() {
                 placeholder="Write your answer"
                 className="answer-input"
               />
-              {isLast ? (
-                <button onClick={handleSubmit} className="submit-button">
-                  Submit
-                </button>
-              ) : (
-                <button onClick={handleNext} className="submit-button">
-                  Next
-                </button>
-              )}
-            </div>
+              <button type="submit" className="submit-button">
+                {isLast ? "Submit" : "Next"}
+                {isLoadingNextSubmit && <Loader />}
+              </button>
+            </form>
           </div>
           {showPopup && (
             <Popup
@@ -242,21 +288,38 @@ function Quiz() {
             {userData.lastQuestionOrder === 0
               ? "Start the Quiz 🚀"
               : "Resume the Quiz 🚀"}
+            {isLoading && <Loader size={16} />}
           </button>
           <p>Welcome to the Decrypt Quiz! Here are the instructions:</p>
           <ul>
             <li>
+              <p>
+                This quiz is not just about movies! There are 5 exciting
+                categories: <span>TV Shows / Movies / Sitcoms</span>,
+                <span> Famous Personalities</span>,<span> Technology</span>,
+                <span> Sports</span>, and
+                <span> Gaming</span>. Explore them all!
+              </p>
+            </li>
+            <li>
               The answers will be checked against all possible valid logical
-              combinations of uppercase and lowercase letters in the movie name.
+              combinations of uppercase and lowercase letters in the name.
+            </li>
+            <li>
+              It is preffered to use laptop or desktop for better experience.
             </li>
             <li>
               Examples of valid answers:
               <ul>
                 <li>
-                "Ocean Breeze", "OCEAN BREEZE", "ocean breeze", "Ocean
-                  breeze".</li>
+                  "Ocean Breeze", "OCEAN BREEZE", "ocean breeze", "Ocean
+                  breeze".
+                </li>
                 <li>"Golden Hour", "GOLDEN HOUR", "golden hour".</li>
-                <li>"7 Wonders", "7 wonders", "7 WONDERS" ,"SEVEN WONDERS" , "seven wonders" ,"Seven Wonders".</li>
+                <li>
+                  "7 Wonders", "7 wonders", "7 WONDERS", "SEVEN WONDERS", "seven
+                  wonders", "Seven Wonders".
+                </li>
               </ul>
             </li>
             <li>
@@ -302,10 +365,24 @@ function Quiz() {
                 </li>
               </ul>
             </li>
+            <li>
+              <br />
+              <p>
+                Your progress will be saved, and the score is calculated in the
+                backend, ensuring no tampering is possible. Play fair and enjoy!
+              </p>
+            </li>
+            <li>
+              <p>
+                You can read these instructions anytime by refreshing your quiz
+                page.
+              </p>
+            </li>
           </ul>
           <p>Good luck and enjoy the quiz! 🚀</p>
         </div>
       )}
+      <Toaster />
     </>
   );
 }
