@@ -111,9 +111,6 @@ export default function MobileNavbar() {
           onMouseOver={() => setVisible(true)}
           onMouseLeave={() => setVisible(false)}
         >
-          <Link className="hover-item2" to="/user-profile">
-            Profile
-          </Link>
           <button className="hover-item2" onClick={handleLogout}>
             Logout
           </button>

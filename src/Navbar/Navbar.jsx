@@ -125,9 +125,6 @@ export default function NavBar() {
           className="hover-div"
           onClick={(e) => e.stopPropagation()} // Prevent clicks inside dropdown from closing it
         >
-          <a className="hover-item" href={"/user-profile"}>
-            Profile
-          </a>
           <a className="hover-item" onClick={handleLogout}>
             Logout
           </a>
