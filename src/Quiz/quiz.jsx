@@ -201,6 +201,7 @@ function Quiz() {
       {userData.quizEnd || quizEnd ? (
         <QuizEndCard score={userData.totalScore || score} />
       ) : images?.length > 0 ? (
+        <div className="quiz-page">
         <div className="quiz-container">
           <header className="score-header">
             <h1 className="challenge-name">
@@ -281,6 +282,7 @@ function Quiz() {
               score={score}
             />
           )}
+        </div>
         </div>
       ) : (
         <div className="start-container">

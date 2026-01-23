@@ -1,5 +1,6 @@
 import React from "react";
 import "./App.css";
+import ProtectedRoute from "./ProtectedRoute";
 // import MobileNavbar from "./MobileNav/MobileNav.jsx";
 import Navbar from "./Navbar/Navbar.jsx";
 import MobileNav from "./MobileNav/MobileNav.jsx";
@@ -44,7 +45,14 @@ function App() {
         <Route path="/faq" element={<FAQs />} />
         <Route path="/rules" element={<Rules />} />
         <Route path="/signin" element={<Signin />} />
-        <Route path="/quiz" element={<Quiz />} />
+        <Route
+  path="/quiz"
+  element={
+    <ProtectedRoute>
+      <Quiz />
+    </ProtectedRoute>
+  }
+/>
         <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
     </div>

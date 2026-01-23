@@ -6,7 +6,7 @@ export const AppContext = createContext();
 
 export const AppContextProvider = (props) => {
   const [isLoggedin, setIsLoggedin] = useState(false);
-  const [userData, setUserData] = useState(false);
+  const [userData, setUserData] = useState(null);
 
   const getUserData = async () => {
     try {
