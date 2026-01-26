@@ -3,10 +3,6 @@
   src: url("../../assets/fonts/AvenirLTStd-Black.otf");
 }
 
-.app-container{
-  background-color: #002a3a ;
-}
-
 .rules-container {
   background-color: #002a3a;
   min-height: calc(100vh - 90px);
@@ -35,7 +31,6 @@
   color: #9c9c9c;
 }
 
-/* Make these selectors more specific and add !important */
 .accordion-collapse,
 .accordion-collapse.show,
 .accordion-collapse.collapsing {
@@ -52,7 +47,6 @@
   transition: all 100000s ease-in-out !important;
 }
 
-/* Target the transition states specifically */
 .accordion-collapse.collapsing,
 .accordion-collapse.collapse,
 .accordion-collapse.show {
@@ -84,7 +78,6 @@
   outline: none;
 }
 
-/* Add these new rules to handle Bootstrap's collapse transitions */
 .collapse:not(.show) {
   background-color: #292929 !important;
 }
@@ -96,7 +89,6 @@
   transition: height 0.3s ease !important;
 }
 
-/* Force white text throughout transition */
 .accordion-body * {
   color: white !important;
 }

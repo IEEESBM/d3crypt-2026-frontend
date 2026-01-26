@@ -3,99 +3,111 @@ import FAQs from "../assets/FAQs.svg";
 import ieee from "../assets/ieee.svg";
 import rules from "../assets/rules.svg";
 import { AiOutlineArrowRight } from "react-icons/ai";
-import "./Home.css";
+import "./InfoSections.css"; // New dedicated CSS
+
 export default function H2() {
   return (
-    <div className="hcontainer2" id="about">
-      <img src={ieee} className="ieee-img" />
-      <div className="about-head">About Us</div>
-      <br />
-      <br />
-      <div className="about-text">
-        Welcome to D3CRYPT. An annual online cryptic hunt conducted by IEEE
-        Student Branch Manipal for increasing interaction among the first-year
-        students and the senior students, D3CRYPT also provides a platform for
-        students of the second year and above to test their prowess as the next
-        Sherlock Holmes. The event has added perks, including cash prizes for
-        the first three position holders.
-      </div>
+    <div className="info-sections-container">
 
-      <div className="faq-head">FAQs</div>
-      <img src={FAQs} className="faq-img" />
-      <ul className="faq-list">
-        <li>
-          <b> What is the D3CRYPT? When is it conducted?</b>
-          <p>
-            {" "}
-            D3CRYPT is an online guessing game made to test your analytical
-            aptitude. The event will be live from 6th April 6 P.M. - 8th April 6
-            P.M.
-          </p>
-        </li>
+      {/* About Section */}
+      <section className="info-section" id="about">
+        <div className="section-grid">
+          <div className="section-visual">
+            <img src={ieee} alt="IEEE SBM" className="section-img" />
+          </div>
+          <div className="section-content">
+            <h2 className="section-title">About Us</h2>
+            <div className="text-card">
+              <p>
+                Welcome to D3CRYPT, an annual online cryptic hunt conducted by IEEE Student Branch Manipal.
+                It serves as a platform to increase interaction between first-year and senior students.
+              </p>
+              <br />
+              <p>
+                D3CRYPT challenges students of 2nd year and above to test their prowess as the next Sherlock Holmes.
+                The event features exciting perks, including cash prizes for the top three finishers!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <li>
-          <b> Who can participate?</b>
-          <p> The event is open to all Undergraduate branches and colleges</p>
-        </li>
-        <li>
-          <b> Wondering about the prizes?</b>
-          <p> The top three position holders will score cash awards</p>
-        </li>
-      </ul>
-      <a href="/faq">
-        <button className="faq-btn">
-          <span className="faq-btn-text">
-            Read More <AiOutlineArrowRight className="arrow-right" />
-          </span>
-        </button>
-      </a>
-      <img src={rules} className="rules-img" />
-      <div className="rules-head">Rules</div>
-      <ul className="rules-list">
-        <li>
-          <b style={{ fontSize: "1.35em" }}>
-            {" "}
-            The contest tests your resolution to hunt down clues and ascertain
-            the best solution. Channel your inner Sherlock Holmes and place your
-            best guess by connecting the dots between the visual aids provided.{" "}
-          </b>
-          <p> </p>
-        </li>
+      {/* FAQ Section */}
+      <section className="info-section">
+        <div className="section-grid reverse">
+          <div className="section-visual">
+            <img src={FAQs} alt="FAQs" className="section-img" />
+          </div>
+          <div className="section-content">
+            <h2 className="section-title">FAQs</h2>
+            <div className="faq-list">
+              <div className="faq-item">
+                <span className="item-title">What is D3CRYPT? When is it?</span>
+                <span className="item-desc">
+                  An online guessing game to test analytical aptitude. Live from April 6th, 6 PM to April 8th, 6 PM.
+                </span>
+              </div>
+              <div className="faq-item">
+                <span className="item-title">Who can participate?</span>
+                <span className="item-desc">
+                  Open to all Undergraduate branches and colleges.
+                </span>
+              </div>
+              <div className="faq-item">
+                <span className="item-title">Prizes?</span>
+                <span className="item-desc">
+                  Cash awards for the top three position holders!
+                </span>
+              </div>
+            </div>
 
-        <li>
-          <b style={{ fontSize: "1.35em" }}>
-            {" "}
-            Starting on 6th April 6 P.M., your quest ends in 48 hours. You need
-            to finish answering all the questions within the allotted time.{" "}
-          </b>
-          <p> </p>
-        </li>
+            <div className="section-action">
+              <a href="/faq" className="action-btn">
+                <span>Read More</span>
+                <AiOutlineArrowRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <li>
-          <b style={{ fontSize: "1.35em" }}>
-            {" "}
-            In case of a scoring dispute, the admin’s decision is final and
-            absolute.
-          </b>
-          <p> </p>
-        </li>
+      {/* Rules Section */}
+      <section className="info-section">
+        <div className="section-grid">
+          <div className="section-visual">
+            <img src={rules} alt="Rules" className="section-img" />
+          </div>
+          <div className="section-content">
+            <h2 className="section-title">Rules</h2>
+            <div className="rules-list">
+              <div className="rules-item">
+                <span className="item-desc">
+                  The contest tests your resolution to hunt down clues. Connect the dots between visual aids to find the solution.
+                </span>
+              </div>
+              <div className="rules-item">
+                <span className="item-desc">
+                  The quest begins on April 6th at 6 PM and ends in 48 hours. Answer all questions within the time limit.
+                </span>
+              </div>
+              <div className="rules-item">
+                <span className="item-title">Admin's Word is Final</span>
+                <span className="item-desc">
+                  In case of any scoring dispute, the admin’s decision is absolute.
+                </span>
+              </div>
+            </div>
 
-        {/* <li>
-          <b> Lorem ipsum dolor sit amet, consectetur adipiscing elit.</b>
-          <p>
-            {" "}
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore
-          </p>
-        </li> */}
-      </ul>
-      <a href="/rules">
-        <button className="rules-btn">
-          <span className="rules-btn-text">
-            Read More <AiOutlineArrowRight className="arrow-right" />{" "}
-          </span>
-        </button>
-      </a>
+            <div className="section-action">
+              <a href="/rules" className="action-btn">
+                <span>Read More</span>
+                <AiOutlineArrowRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

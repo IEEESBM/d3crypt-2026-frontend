@@ -17,7 +17,7 @@ export default function NavBar() {
     const handleClickOutside = (event) => {
       // Check if the click was outside both the profile image and dropdown
       const profileImg = document.querySelector(".nav-profile");
-      const dropdownDiv = document.querySelector(".hover-div");
+      const dropdownDiv = document.querySelector(".dropdown-menu");
 
       if (profileImg && dropdownDiv) {
         if (
@@ -64,72 +64,69 @@ export default function NavBar() {
 
   return (
     <>
-      <div className="nav-container">
-        <div className="nav-logo">
-          <Link to={"/"}>
-            <img src={logo} className="logo-1" />
-            <span className="nav-crypt-2">Crypt</span>
+      <nav className="navbar-container">
+        <div className="navbar-logo-wrapper">
+          <Link to={"/"} className="logo-link">
+            <img src={logo} className="logo-image" alt="Decrypt Logo" />
+            <span className="logo-text">Crypt</span>
           </Link>
         </div>
-        <div className="main-nav">
-          <div className="nav-item">
-            <a href="/#about" id="nav-link">
-              About
-            </a>
+
+        <div className="navbar-links">
+          <div className="nav-link-item">
+            <a href="/#about">About</a>
           </div>
-          <div className="nav-item">
-            <Link to={"/faq"} id="nav-link">
-              FAQ
-            </Link>
-          </div>{" "}
-          <div className="nav-item">
-            <Link to={"/rules"} id="nav-link">
-              Rules
-            </Link>
+          <div className="nav-link-item">
+            <Link to={"/faq"}>FAQ</Link>
           </div>
-          <div className="nav-item">
-            <a id="nav-link" href="/#contact">
-              Contact
-            </a>
+          <div className="nav-link-item">
+            <Link to={"/rules"}>Rules</Link>
+          </div>
+          <div className="nav-link-item">
+            <a href="/#contact">Contact</a>
           </div>
         </div>
-        {isLoggedin ? (
-          <>
-            <div className="isLoggedin">
-              <Link to={"/quiz"}>
-                <button className="comp-btn">
-                  <span className="comp">Head over to the competition</span>
-                  <div className="overlay"></div>
+
+        <div className="navbar-actions">
+          {isLoggedin ? (
+            <div className="logged-in-actions">
+              <Link to={"/quiz"} className="action-link">
+                <button className="competition-btn">
+                  <span>Head to Competition</span>
+                  <div className="btn-glow"></div>
                 </button>
               </Link>
-              <img
-                onClick={toggleDropdown}
-                className="nav-profile"
-                src={imgsrc}
-              />
+              <div className="profile-container">
+                <img
+                  onClick={toggleDropdown}
+                  className="nav-profile"
+                  src={imgsrc}
+                  alt="Profile"
+                />
+                {visible && (
+                  <div
+                    className="dropdown-menu"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button className="dropdown-item" onClick={handleLogout}>
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          </>
-        ) : (
-          <>
+          ) : (
             <Link to={"/signin"}>
-              <button className="login-btn">
-                <span className="login">Sign in</span>
-                <AiOutlineArrowRight className="right-arrow" />
+              <button className="signin-btn">
+                <span>Sign in</span>
+                <AiOutlineArrowRight className="btn-icon" />
               </button>
             </Link>
-          </>
-        )}
-      </div>
-      {visible && (
-        <div
-          className="hover-div"
-          onClick={(e) => e.stopPropagation()} // Prevent clicks inside dropdown from closing it
-        >
-          <a className="hover-item" onClick={handleLogout}>
-            Logout
-          </a>
+          )}
         </div>
-      )}
+      </nav>
     </>
   );
 }
+
+

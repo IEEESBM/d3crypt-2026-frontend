@@ -6,7 +6,7 @@ import Navbar from "./Navbar/Navbar.jsx";
 import MobileNav from "./MobileNav/MobileNav.jsx";
 import Home from "./Home/Home.jsx";
 import H2 from "./Home/H2.jsx";
-import Mobileh2 from "./Home/Mobileh2.jsx";
+// import Mobileh2 from "./Home/Mobileh2.jsx";
 import Contact from "./Home/Contact.jsx";
 import Quiz from "./Quiz/quiz.jsx";
 import Rules from "./Rules/rules.jsx";
@@ -29,7 +29,6 @@ function LandingPage() {
       <Navbar />
       <MobileNav />
       <H2 />
-      <Mobileh2 />
       <Contact />
     </>
   );
@@ -46,13 +45,13 @@ function App() {
         <Route path="/rules" element={<Rules />} />
         <Route path="/signin" element={<Signin />} />
         <Route
-  path="/quiz"
-  element={
-    <ProtectedRoute>
-      <Quiz />
-    </ProtectedRoute>
-  }
-/>
+          path="/quiz"
+          element={
+            <ProtectedRoute>
+              <Quiz />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
     </div>
