@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { AiOutlineArrowDown } from "react-icons/ai";
-// import FlipDown from "../../../public/flipdown";
-import disc from "../assets/disc.svg";
-import logo from "../assets/logo.svg";
-
+import About from "../About/About";
 import "./Home.css";
 
 export default function Home() {
@@ -15,25 +12,15 @@ export default function Home() {
         <div className="content-wrapper">
           <div className="hero-text-content">
             <div className="heading-wrapper">
-              <img src={'/images/headingZ.png'} alt="Decrypt Event Heading" className="heading-image" />
-            </div>
-
-            <div className="description-block">
-              <p className="description-text">
-                Welcome to D3crypt, the annual online Cryptic hunt hosted by the IEEE Student Branch Manipal.
-              </p>
-              <p className="description-text">
-                D3crypt offers an exciting platform for 2nd year students and above to sharpen their wits and prove themselves as the next Sherlock Holmes.
-              </p>
-              <p className="description-text highlight-text">
-                With the thrill of cracking cryptic clues comes even more excitement - Cash prizes await the top 3 finishers!
-              </p>
+              <img 
+                src={'/images/headingZ.png'} 
+                alt="Decrypt Event Heading" 
+                className="heading-image" 
+              />
             </div>
 
             <div className="cta-group">
               <div className="coming-soon-label">Coming Soon</div>
-
-              {/* Flipdown container*/}
               <div id="flipdown" className="flipdown"></div>
 
               {!loggedin && (
@@ -48,7 +35,8 @@ export default function Home() {
           </div>
 
           <div className="hero-visuals">
-            {/* Placeholder for visuals*/}
+
+
           </div>
         </div>
 
@@ -57,6 +45,10 @@ export default function Home() {
           <AiOutlineArrowDown className="scroll-arrow" />
         </a>
       </main>
+
+      <div id="about">
+        <About />
+      </div>
     </div>
   );
 }
