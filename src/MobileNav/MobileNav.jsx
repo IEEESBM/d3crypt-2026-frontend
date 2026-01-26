@@ -1,6 +1,7 @@
 import React, { useState, useContext } from "react";
 import "./MobileNav.css";
 import logo from "../assets/logo.svg";
+import ieee from "../assets/ieee.svg";
 import { Link } from "react-router-dom";
 import { AppContext } from "../context/AppContext.jsx";
 
@@ -26,8 +27,8 @@ export default function MobileNavbar() {
       <nav className="mobile-navbar">
         <div className="mobile-header">
           <Link to="/" className="mobile-brand">
-            <img src={logo} alt="Logo" className="mobile-logo-img" />
-            <span className="mobile-brand-text">CRYPT</span>
+            <img src={ieee} alt="Logo" className="mobile-logo-img" />
+            {/* <span className="mobile-brand-text">CRYPT</span> */}
           </Link>
 
           <div className={`hamburger-menu ${isOpen ? 'open' : ''}`} onClick={toggleMenu}>

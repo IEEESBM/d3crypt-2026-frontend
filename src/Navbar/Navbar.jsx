@@ -3,6 +3,7 @@ import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import logo from "../assets/logo.svg";
+import ieee from "../assets/ieee.svg";
 import { AppContext } from "../context/AppContext";
 
 export default function NavBar() {
@@ -58,7 +59,7 @@ export default function NavBar() {
   }, [isLoggedin]);
 
   const toggleDropdown = (event) => {
-    event.stopPropagation(); // Prevent click from immediately triggering document click handler
+    event.stopPropagation();
     setVisible(!visible);
   };
 
@@ -67,8 +68,8 @@ export default function NavBar() {
       <nav className="navbar-container">
         <div className="navbar-logo-wrapper">
           <Link to={"/"} className="logo-link">
-            <img src={logo} className="logo-image" alt="Decrypt Logo" />
-            <span className="logo-text">Crypt</span>
+            <img src={ieee} className="logo-image" alt="Decrypt Logo" />
+            {/* <span className="logo-text">Crypt</span> */}
           </Link>
         </div>
 

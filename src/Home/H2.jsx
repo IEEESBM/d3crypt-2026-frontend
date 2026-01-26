@@ -3,7 +3,7 @@ import FAQs from "../assets/FAQs.svg";
 import ieee from "../assets/ieee.svg";
 import rules from "../assets/rules.svg";
 import { AiOutlineArrowRight } from "react-icons/ai";
-import "./InfoSections.css"; // New dedicated CSS
+import "./InfoSections.css";
 
 export default function H2() {
   return (
@@ -24,7 +24,7 @@ export default function H2() {
               </p>
               <br />
               <p>
-                D3CRYPT challenges students of 2nd year and above to test their prowess as the next Sherlock Holmes.
+                D3CRYPT challenges students of 1st year and above to test their prowess as the next Sherlock Holmes.
                 The event features exciting perks, including cash prizes for the top three finishers!
               </p>
             </div>
