@@ -1,0 +1,23 @@
+.quiz-end-card {
+  padding: 3rem 6rem;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-end-card h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #4caf50;
+}
+
+.quiz-end-card .score {
+  font-size: 1.8rem;
+  color: #2196f3;
+}
+
+.quiz-end-card .info {
+  font-size: 1.8rem;
+  color: #f44336;
+}

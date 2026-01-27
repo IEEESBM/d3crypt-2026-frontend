@@ -1,0 +1,331 @@
+/* Global Font Imports (if not already in index.css, keeping here for safety but commented if redundant) */
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); */
+
+:root {
+  --primary-color: #b766a1;
+  --accent-color: #fd565d;
+  --glow-color: rgba(183, 102, 161, 0.6);
+  --dark-bg: #120f1f;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Container */
+.home-container {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-container::before {
+  display: none;
+}
+
+.home-container::after {
+  display: none;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 150px 20px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Desktop Layout */
+@media (min-width: 992px) {
+  .content-wrapper {
+    grid-template-columns: 1.2fr 0.8fr;
+    padding: 0 40px;
+  }
+}
+
+.hero-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+}
+
+.heading-wrapper {
+  margin-bottom: 10px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.heading-image {
+  max-width: 100%;
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(183, 102, 161, 0.4));
+}
+
+.description-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.description-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 16px 24px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.description-text:hover {
+  transform: translateX(5px);
+  border-color: var(--primary-color);
+}
+
+.highlight-text {
+  border-left: 3px solid var(--accent-color);
+  background: linear-gradient(90deg, rgba(253, 86, 93, 0.1) 0%, transparent 100%);
+}
+
+.cta-group {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.coming-soon-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, #b766a1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.flipdown-container {
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.primary-cta-btn {
+  position: relative;
+  padding: 16px 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: transparent;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.primary-cta-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #11103c, #2a2a6e);
+  z-index: -2;
+  transition: opacity 0.3s ease;
+}
+
+.primary-cta-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.primary-cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px var(--glow-color);
+}
+
+.primary-cta-btn:hover::after {
+  opacity: 1;
+}
+
+.btn-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.primary-cta-btn:active .btn-glow {
+  transform: scale(1);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  color: var(--accent-color);
+}
+
+.scroll-text {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.scroll-arrow {
+  font-size: 1.5rem;
+  animation: bounce 2s infinite;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-10px);
+  }
+
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .content-wrapper {
+    gap: 32px;
+  }
+
+  .hero-text-content {
+    align-items: center;
+  }
+
+  .heading-image {
+    max-height: 80px;
+  }
+
+  .description-text {
+    font-size: 0.95rem;
+    padding: 12px 16px;
+  }
+
+  .cta-group {
+    align-items: center;
+    width: 100%;
+  }
+
+  .highlight-text {
+    border-left: none;
+    border-bottom: 3px solid var(--accent-color);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 80px 16px 60px;
+  }
+
+  .heading-image {
+    max-height: 60px;
+  }
+
+  .description-text {
+    font-size: 0.9rem;
+  }
+
+  .primary-cta-btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+}

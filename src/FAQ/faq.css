@@ -1,0 +1,94 @@
+@font-face {
+  font-family: "Avenir";
+  src: url("../../assets/fonts/AvenirLTStd-Black.otf");
+}
+
+.rules-container {
+  background-color: #002a3a;
+  min-height: calc(100vh - 90px);
+  position: absolute;
+  width: 100%;
+  top: 90px;
+  overflow-x: hidden;
+}
+
+#acc {
+  background-color: lightcyan;
+  color: black;
+}
+
+.accordion-item {
+  width: 70vw;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 24px;
+  border: none;
+  font-family: Avenir LT Std;
+  font-style: normal;
+  font-weight: 350;
+  font-size: 16px;
+  line-height: 24px;
+  color: #9c9c9c;
+}
+
+.accordion-collapse,
+.accordion-collapse.show,
+.accordion-collapse.collapsing {
+  background-color: #292929 !important;
+}
+
+.accordion-body,
+.accordion-collapse .accordion-body,
+.accordion-collapse.show .accordion-body,
+.accordion-collapse.collapsing .accordion-body {
+  background-color: #292929 !important;
+  border: none !important;
+  color: white !important;
+  transition: all 100000s ease-in-out !important;
+}
+
+.accordion-collapse.collapsing,
+.accordion-collapse.collapse,
+.accordion-collapse.show {
+  transition: all 0.3s ease-in-out !important;
+  background-color: #292929 !important;
+}
+
+.accordion-button:after {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !important;
+}
+
+#acc {
+  font-family: Avenir LT Std;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 24px;
+  line-height: 28px;
+  padding-left: 29px;
+  padding-top: 14.5px;
+  padding-right: 29px;
+  padding-bottom: 14.5px;
+}
+
+#accordion-item {
+  border: none;
+}
+
+#accordion-item::focus {
+  outline: none;
+}
+
+.collapse:not(.show) {
+  background-color: #292929 !important;
+}
+
+.collapsing {
+  background-color: #292929 !important;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease !important;
+}
+
+.accordion-body * {
+  color: white !important;
+}
