@@ -1,0 +1,26 @@
+.contact-page {
+  position: relative;
+  min-height: 85vh;
+  background: linear-gradient(135deg, #6a00ff, #9b4dca);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+
+.contact-page h1 {
+  font-family: "Lexend", sans-serif; 
+  font-weight: 800;                      
+  font-size: 72px;                       
+  letter-spacing: 0.02em;
+
+  color: #1b0f3b;
+
+  text-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.15);
+
+  margin: 0;
+}
+
