@@ -92,3 +92,18 @@
 .accordion-body * {
   color: white !important;
 }
+/* ===== Text Card Hover Effect ===== */
+
+.info-card,
+.faq-card,
+.text-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.info-card:hover,
+.faq-card:hover,
+.text-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35),
+              0 0 18px rgba(155, 92, 255, 0.25);
+}

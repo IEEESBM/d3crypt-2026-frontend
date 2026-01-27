@@ -329,3 +329,125 @@
     font-size: 1rem;
   }
 }
+
+/* ===== Figma-style diagonal slabs ===== */
+
+.diagonal-slabs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.slab {
+  position: absolute;
+  width: 140%;
+  height: 220px;
+  transform: rotate(-18deg);
+  left: -20%;
+}
+
+/* lighter purple stripe */
+.slab-light {
+  top: 35%;
+  background: linear-gradient(
+    90deg,
+    rgba(155, 92, 255, 0.35),
+    rgba(168, 139, 255, 0.35)
+  );
+}
+
+/* darker stripe */
+.slab-dark {
+  top: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(88, 28, 135, 0.45),
+    rgba(76, 29, 149, 0.45)
+  );
+}
+/* ===== EXACT FIGMA DIAGONAL BANDS ===== */
+
+.figma-diagonals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* base slab */
+.diag {
+  position: absolute;
+  width: 160%;
+  height: 260px;
+  left: -30%;
+  transform: rotate(-34deg);
+}
+
+/* light lavender band */
+.diag-1 {
+  top: 18%;
+  background: rgba(186, 158, 255, 0.28);
+}
+
+/* main purple band */
+.diag-2 {
+  top: 28%;
+  background: rgba(124, 77, 255, 0.35);
+}
+
+/* darker depth band */
+.diag-3 {
+  top: 38%;
+  background: rgba(76, 29, 149, 0.38);
+}
+/* ===============================
+   FIGMA-ACCURATE DIAGONAL BANDS
+   =============================== */
+
+.figma-diagonals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Base diagonal slab */
+.diag {
+  position: absolute;
+  width: 170%;
+  height: 260px;
+  left: -35%;
+  transform: rotate(-33deg);
+}
+
+/* Light lavender band */
+.diag-1 {
+  top: 22%;
+  background: rgba(190, 160, 255, 0.30);
+}
+
+/* Main purple band */
+.diag-2 {
+  top: 30%;
+  background: rgba(125, 85, 255, 0.36);
+}
+
+/* Dark depth band */
+.diag-3 {
+  top: 38%;
+  background: rgba(90, 45, 160, 0.40);
+}
+
+/* Ensure content stays above */
+.hero-section,
+#about {
+  position: relative;
+  z-index: 1;
+}
