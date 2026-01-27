@@ -1,121 +1,79 @@
 import React, { useState, useContext } from "react";
 import "./MobileNav.css";
 import logo from "../assets/logo.svg";
+import ieee from "../assets/ieee.svg";
 import { Link } from "react-router-dom";
 import { AppContext } from "../context/AppContext.jsx";
 
 export default function MobileNavbar() {
   const { isLoggedin, setIsLoggedin } = useContext(AppContext);
-  const [visible, setVisible] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [imgsrc, setImgsrc] = useState(
     "https://thumbs.dreamstime.com/b/default-avatar-profile-icon-vector-social-media-user-portrait-176256935.jpg"
   );
 
   function handleLogout() {
     setIsLoggedin(false);
-    // Add any additional logout logic here
+    localStorage.removeItem("isLoggedin");
+    window.location.reload();
   }
 
-  function toggleClass() {
-    const div = document.getElementById("nav-icon2");
-    div.classList.toggle("open");
-    if (!div.classList.contains("open")) {
-      div.style.position = "absolute";
-    }
-    document.querySelector(".slidenavbar").classList.toggle("slide");
-    if (div.classList.contains("open")) {
-      div.style.position = "fixed";
-    }
+  function toggleMenu() {
+    setIsOpen(!isOpen);
   }
 
   return (
     <>
-      <nav className="mobilenavbar">
-        {isLoggedin ? (
-          <img
-            onMouseOver={() => setVisible(true)}
-            className="nav-profile2"
-            src={imgsrc}
-            alt="Profile"
-          />
-        ) : (
-          <div></div>
-        )}
-        <div id="nav-icon2" onClick={toggleClass}>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
+      <nav className="mobile-navbar">
+        <div className="mobile-header">
+          <Link to="/" className="mobile-brand">
+            <img src={ieee} alt="Logo" className="mobile-logo-img" />
+            {/* <span className="mobile-brand-text">CRYPT</span> */}
+          </Link>
+
+          <div className={`hamburger-menu ${isOpen ? 'open' : ''}`} onClick={toggleMenu}>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
         </div>
       </nav>
-      <div className="slidenavbar">
-        <div className="mobile-c">
-          <Link to="/">
-            <img src={logo} className="mobile-logo" alt="Logo" />
-            <span className="mobile-span">CRYPT</span>
-          </Link>
-        </div>
-        <div className="list-item i-1">
-          <a className="list-link" href="/#about">
-            About
-          </a>
-        </div>
-        <div className="list-item">
-          <Link className="list-link" to="/faq">
-            FAQ
-          </Link>
-        </div>
-        <div className="list-item">
-          <Link className="list-link" to="/rules">
-            Rules
-          </Link>
-        </div>
-        <div className="list-item">
-          <a className="list-link" href="/#contact">
-            Contact
-          </a>
-        </div>
-        {isLoggedin ? (
-          <div className="btn-c">
-            <Link to="/quiz">
-              <button className="reg-button">
-                Competition
-                <div className="overlay"></div>
-              </button>
-            </Link>
+
+      <div className={`mobile-drawer ${isOpen ? 'open' : ''}`}>
+        <div className="drawer-content">
+          <div className="drawer-links">
+            <a href="/#about" className="drawer-item" onClick={() => setIsOpen(false)}>About</a>
+            <Link to="/faq" className="drawer-item" onClick={() => setIsOpen(false)}>FAQ</Link>
+            <Link to="/rules" className="drawer-item" onClick={() => setIsOpen(false)}>Rules</Link>
+            <a href="/#contact" className="drawer-item" onClick={() => setIsOpen(false)}>Contact</a>
           </div>
-        ) : (
-          <>
-            <div className="btn-c">
-              <button className="reg-button">
-                Register
-                <div className="overlay"></div>
-              </button>
-            </div>
-            <div className="btn-c">
-              <Link to="/signin">
-                <button className="log-button">
-                  Sign in
-                  <div className="overlay"></div>
-                </button>
-              </Link>
-            </div>
-          </>
-        )}
-      </div>
-      {visible && (
-        <div
-          className="hover-div2"
-          onMouseOver={() => setVisible(true)}
-          onMouseLeave={() => setVisible(false)}
-        >
-          <button className="hover-item2" onClick={handleLogout}>
-            Logout
-          </button>
+
+          <div className="drawer-footer">
+            {isLoggedin ? (
+              <>
+                <div className="user-profile-summary">
+                  <img src={imgsrc} alt="Profile" className="drawer-profile-img" />
+                  <span className="user-status">Logged In</span>
+                </div>
+                <Link to="/quiz" onClick={() => setIsOpen(false)} className="full-width-link">
+                  <button className="drawer-action-btn primary">Competition</button>
+                </Link>
+                <button onClick={handleLogout} className="drawer-action-btn secondary">Logout</button>
+              </>
+            ) : (
+              <>
+                <Link to="/signin" onClick={() => setIsOpen(false)} className="full-width-link">
+                  <button className="drawer-action-btn primary">Sign In</button>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-      )}
+      </div>
+
+      {/* Overlay backdrop */}
+      {isOpen && <div className="mobile-backdrop" onClick={() => setIsOpen(false)}></div>}
     </>
   );
 }
