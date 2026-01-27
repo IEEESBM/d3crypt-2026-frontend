@@ -33,6 +33,10 @@ function Quiz() {
       getUserData();
     }
   }, [userData, getUserData]);
+  useEffect(() => {
+  console.log("IMAGES STATE:", images);
+}, [images]);
+
 
   const handleStart = async () => {
     setIsLoading(true);
@@ -50,47 +54,67 @@ function Quiz() {
   };
 
   const handleNext = async () => {
-    try {
-      if (answer === "") {
-        toast("Please enter your answer");
-        return;
-      }
-      setIsLoadingNextSubmit(true);
-      const response = await axios.post(`/question/next/${challengeNo}`, {
-        questionId: questionId,
-        userAnswer: answer,
-      });
-
-      // Extract the data from the response
-      const imagesArray = response.data.nextQuestion.images;
-      const score = response.data.totalScore;
-      const question = response.data.nextQuestion._id;
-      const attempts =
-        question === questionId ? response.data.scoreRecord.attempts : 0;
-
-      // Update states
-      if (response.data.nextQuestion.order !== challengeNo) {
-        setHints([]);
-      }
-      setImages(imagesArray);
-      setScore(score);
-      setAttempts(attempts);
-      setQuestionId(question);
-      setChallengeNo(response.data.nextQuestion.order);
-      setChallengeDifficulty(response.data.nextQuestion.Difficulty);
-      setIsLast(response.data.nextQuestion.isLast);
-      setAnswer("");
-
-      console.log("Images:", imagesArray);
-      console.log("Score:", score);
-      console.log("Attempts:", attempts);
-      console.log("questions:", question);
-    } catch (error) {
-      console.error("Error fetching images:", error);
-    } finally {
-      setIsLoadingNextSubmit(false);
+  try {
+    if (answer.trim() === "") {
+      toast.error("Please enter your answer");
+      return;
     }
-  };
+    setIsLoadingNextSubmit(true);
+    
+    console.log("Sending request:", {
+      challengeNo,
+      questionId,
+      userAnswer: answer
+    });
+    
+    const response = await axios.post(`/question/next/${challengeNo}`, {
+      questionId: questionId,
+      userAnswer: answer,
+    });
+
+    console.log("Response received:", response.data);
+
+    const data = response.data;
+
+    // 1. Check if backend says we are done
+    if (data.quizEnd) {
+      setQuizEnd(true);
+      setScore(data.totalScore);
+      return;
+    }
+
+    // 2. Identify if we actually moved to a new question
+    const isNewQuestion = data.nextQuestion._id !== questionId;
+
+    if (isNewQuestion) {
+      toast.success("Correct! Next Challenge...");
+      setHints([]); // Clear hints for new question
+      setAnswer(""); // Clear input
+    } else {
+      toast.error("Incorrect answer. Try again!");
+      // We don't clear the answer here so the user can edit it
+    }
+
+    // 3. Update all states with the new (or same) question data
+    setImages(data.nextQuestion.images);
+    setScore(data.totalScore);
+    setQuestionId(data.nextQuestion._id);
+    setChallengeNo(data.nextQuestion.order);
+    setChallengeDifficulty(data.nextQuestion.Difficulty);
+    setIsLast(data.nextQuestion.isLast);
+    
+    // Safety check for attempts
+    setAttempts(data.scoreRecord?.attempts || 0);
+
+  } catch (error) {
+    console.error("Next Error - Full:", error);
+    console.error("Response data:", error.response?.data);
+    console.error("Response status:", error.response?.status);
+    toast.error(error.response?.data?.error || error.response?.data?.message || "Submission failed");
+  } finally {
+    setIsLoadingNextSubmit(false);
+  }
+};
 
   const handleSkip = async () => {
     try {
@@ -154,39 +178,61 @@ function Quiz() {
   };
 
   const handleSubmit = async () => {
-    try {
-      setIsLoadingNextSubmit(true);
-      const response = await axios.post(`/question/submit/${challengeNo}`, {
-        questionId: questionId,
-        userAnswer: answer,
-      });
-
-      if (response.data.quizEnd) {
-        setQuizEnd(true);
-        const score = response.data.totalScore;
-        setScore(score);
-      } else {
-        const imagesArray = response.data.nextQuestion.images;
-        const score = response.data.totalScore;
-        const question = response.data.nextQuestion._id;
-        const attempts =
-          question === questionId ? response.data.scoreRecord.attempts : 0;
-
-        setImages(imagesArray);
-        setScore(score);
-        setAttempts(attempts);
-        setQuestionId(question);
-        setChallengeNo(response.data.nextQuestion.order);
-        setChallengeDifficulty(response.data.nextQuestion.Difficulty);
-        setIsLast(response.data.nextQuestion.isLast);
-        setAnswer("");
-      }
-    } catch (error) {
-      setError(error.response?.data?.error || "Failed to submit the answer");
-    } finally {
-      setIsLoadingNextSubmit(false);
+  try {
+    if (answer.trim() === "") {
+      toast.error("Please enter your answer");
+      return;
     }
-  };
+    
+    setIsLoadingNextSubmit(true);
+    
+    console.log("Submitting:", {
+      challengeNo,
+      questionId,
+      userAnswer: answer
+    });
+    
+    const response = await axios.post(`/question/submit/${challengeNo}`, {
+      questionId: questionId,
+      userAnswer: answer,
+    });
+
+    console.log("Submit response:", response.data);
+
+    if (response.data.quizEnd) {
+      toast.success("Quiz completed!");
+      setQuizEnd(true);
+      setScore(response.data.totalScore);
+      setAnswer("");
+    } else {
+      // This shouldn't happen if it's the last question
+      // but handle it anyway
+      const imagesArray = response.data.nextQuestion.images;
+      const score = response.data.totalScore;
+      const question = response.data.nextQuestion._id;
+      const attempts =
+        question === questionId ? response.data.scoreRecord.attempts : 0;
+
+      setImages(imagesArray);
+      setScore(score);
+      setAttempts(attempts);
+      setQuestionId(question);
+      setChallengeNo(response.data.nextQuestion.order);
+      setChallengeDifficulty(response.data.nextQuestion.Difficulty);
+      setIsLast(response.data.nextQuestion.isLast);
+      setHints([]);
+      setAnswer("");
+      
+      toast.success("Answer submitted!");
+    }
+  } catch (error) {
+    console.error("Submit Error:", error);
+    console.error("Response data:", error.response?.data);
+    toast.error(error.response?.data?.error || error.response?.data?.message || "Failed to submit the answer");
+  } finally {
+    setIsLoadingNextSubmit(false);
+  }
+};
 
   const closePopup = () => {
     setShowPopup(false);
@@ -219,7 +265,7 @@ function Quiz() {
               {images.map((image, index) => (
                 <img
                   key={index}
-                  src={`/images/${image}.jpg`}
+                  src={image.startsWith("http") ? image : `/images/${image}`}
                   alt={`Quiz ${index}`}
                   className="quiz-image"
                 />
