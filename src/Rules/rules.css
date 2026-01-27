@@ -1,52 +1,131 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
-
-.app-container{
-  background-color: #002a3a;
-}
-
-.rules-container {
-  background-color: #002a3a !important  ;
-  min-height: calc(100vh - 90px);
-  position: absolute;
+.rules-page {
+  position: relative;
   width: 100%;
-  top: 90px;
+  min-height: 100vh;
   overflow-x: hidden;
+  /* Use the rules_bg.jpg image as the full-page background */
+  background-image: url("../assets/rules_bg.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
-.rules-h {
-  margin-top: 20px;
-  color: #fd565d;
-  font-size: 48px;
-  text-align: center;
+.rules-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.5)
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.rules-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 13rem 32px 4rem;
+}
+
+.rules-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.rules-header {
+  max-width: 480px;
+  color: white;
+}
+
+.rules-kicker {
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  opacity: 0.8;
+  margin-bottom: 14px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.rules-title {
+  font-size: clamp(4rem, 7vw, 6rem);
   font-weight: 800;
-  font-family: "Avenir LT Std";
-  margin-bottom: 45px;
+  margin-bottom: 16px;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
 }
 
-.rules-box {
-  width: 70%;
-  margin-left: 15%;
-  /* height: 160px; */
-  background-color: black;
-  background: #292929;
-  height: auto;
-  margin-bottom: 26px;
+.rules-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
-.rules-q {
-  color: white;
-  padding-top: 19px;
-  margin-left: 29px;
+.rules-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.rule-card {
+  background: rgba(255, 248, 227, 0.95);
+  border-radius: 26px;
+  padding: 26px 28px;
+  color: #0f172a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  border-left: 6px solid #6c7cff;
+}
+
+.rule-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.rule-number {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 24px;
+  opacity: 0.35;
 }
 
-.rules-a {
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  margin-left: 29px;
-  padding-top: 19px;
-  padding-bottom: 19px;
+.rule-card-title {
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.rule-card-body {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .rules-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .rules-header {
+    text-align: center;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .rules-content {
+    padding: 7rem 20px 3rem;
+  }
+  .rules-title {
+    font-size: 2.5rem;
+  }
 }

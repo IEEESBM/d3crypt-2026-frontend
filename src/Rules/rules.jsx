@@ -2,30 +2,52 @@ import React from "react";
 import "./rules.css";
 
 export default function Rules() {
-  const rules = [
-    {
-      title: "",
-      desc: " 1. The contest tests your resolution to hunt down clues and ascertain the best solution. Channel your inner Sherlock Holmes and place your best guess by connecting the dots between the visual aids provided.",
-    },
-    {
-      title: " ",
-      desc: " 2. Starting on 6th April 6 P.M., your quest ends in 48 hours. You need to finish answering all the questions within the allotted time.",
-    },
-    {
-      title: " ",
-      desc: "3. In case of a scoring dispute, the admin’s decision is final and absolute.",
-    },
-  ];
   return (
-    <div className="rules-container">
-      <div className="rules-h">Rules</div>
-      {rules.map((rule) => (
-        <div className="rules-box">
-          <div className="rules-q">{rule.title}</div>
+    <div className="rules-page">
+      <div className="rules-overlay" />
 
-          <div className="rules-a">{rule.desc}</div>
-        </div>
-      ))}
+      <div className="rules-content">
+        <section className="rules-layout">
+          <header className="rules-header">
+            <p className="rules-kicker">HOW TO PLAY</p>
+            <h1 className="rules-title">RULES</h1>
+            <p className="rules-subtitle">
+              Decode, deduce, and race the clock through 40 mind-bending questions.
+            </p>
+          </header>
+
+          <div className="rules-grid">
+            <article className="rule-card">
+              <span className="rule-number">01</span>
+              <h2 className="rule-card-title">THE HUNT</h2>
+              <p className="rule-card-body">
+                THE CONTEST TESTS YOUR RESOLUTION TO HUNT DOWN CLUES AND ASCERTAIN THE
+                BEST SOLUTION. CHANNEL YOUR INNER SHERLOCK HOLMES AND PLACE YOUR BEST
+                GUESS BY CONNECTING THE DOTS BETWEEN THE VISUAL AIDS PROVIDED.
+              </p>
+            </article>
+
+            <article className="rule-card">
+              <span className="rule-number">02</span>
+              <h2 className="rule-card-title">THE CLOCK</h2>
+              <p className="rule-card-body">
+                STARTING ON 19TH JANUARY 2025, AT 2:30 PM, YOU HAVE 3 HOURS TO ANSWER
+                AS MANY QUESTIONS AS YOU CAN OUT OF THE TOTAL 40. YOUR PROGRESS WILL
+                BE AUTO-SUBMITTED AT THE END OF THE QUIZ.
+              </p>
+            </article>
+
+            <article className="rule-card special-card">
+              <span className="rule-number">03</span>
+              <h2 className="rule-card-title">THE VERDICT</h2>
+              <p className="rule-card-body">
+                IN CASE OF A SCORING DISPUTE, THE ADMIN&apos;S DECISION IS FINAL AND
+                ABSOLUTE.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
