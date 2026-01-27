@@ -1,31 +1,29 @@
-import React from "react";
-import "./rules.css";
+import React from 'react';
 
-export default function Rules() {
-  const rules = [
-    {
-      title: "",
-      desc: " 1. The contest tests your resolution to hunt down clues and ascertain the best solution. Channel your inner Sherlock Holmes and place your best guess by connecting the dots between the visual aids provided.",
-    },
-    {
-      title: " ",
-      desc: " 2. Starting on 6th April 6 P.M., your quest ends in 48 hours. You need to finish answering all the questions within the allotted time.",
-    },
-    {
-      title: " ",
-      desc: "3. In case of a scoring dispute, the admin’s decision is final and absolute.",
-    },
-  ];
+const Rules = () => {
   return (
-    <div className="rules-container">
-      <div className="rules-h">Rules</div>
-      {rules.map((rule) => (
-        <div className="rules-box">
-          <div className="rules-q">{rule.title}</div>
-
-          <div className="rules-a">{rule.desc}</div>
+    <div className="container">
+      <h2 className="section-title text-end pe-5">RULES</h2>
+      
+      <div className="row g-5">
+        <div className="col-md-4">
+          <div className="glass-card h-100">
+            <p className="fw-bold">THE CONTEST TESTS YOUR RESOLUTION TO HUNT DOWN CLUES AND ASCERTAIN THE BEST SOLUTION. CHANNEL YOUR INNER SHERLOCK HOLMES.</p>
+          </div>
         </div>
-      ))}
+        <div className="col-md-4">
+          <div className="glass-card h-100">
+            <p className="fw-bold">STARTING ON 19TH JANUARY 2026, AT 2:30 PM, YOU HAVE 3 HOURS TO ANSWER AS MANY QUESTIONS AS YOU CAN OUT OF THE TOTAL 40.</p>
+          </div>
+        </div>
+        <div className="col-md-4">
+          <div className="glass-card h-100">
+            <p className="fw-bold">IN CASE OF A SCORING DISPUTE, THE ADMIN'S DECISION IS FINAL AND ABSOLUTE.</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default Rules;
