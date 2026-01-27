@@ -5,52 +5,58 @@ import disc from "../assets/disc.svg";
 import logo from "../assets/logo.svg";
 
 import "./Home.css";
+
 export default function Home() {
   const [loggedin, setLoggedin] = useState(false);
 
   return (
-    <>
-      <div className="h-container">
-        <div className="head">
-          <img src={logo} className="logo2" />
-          <div id="h-text">Crypt.</div>
-        </div>
-        <img src={disc} className="disc-img" />
-        <div className="muzieknootjes">
-          {/* <div className="noot-1">
-  &#9835; &#9833;
-</div> */}
-          <div className="noot-2">&#9833;</div>
-          <div className="noot-3">&#9839; &#9834;</div>
-          <div className="noot-4">&#9834;</div>
-        </div>
+    <div className="home-container">
+      <main className="hero-section">
+        <div className="content-wrapper">
+          <div className="hero-text-content">
+            <div className="heading-wrapper">
+              <img src={'/images/headingZ.png'} alt="Decrypt Event Heading" className="heading-image" />
+            </div>
 
-        <div className="head_text">
-          D3CRYPT, IEEESBM’s annual cryptic hunt is here! It’s time to put that
-          creative mind of yours to work and race against your competitors. Fuel
-          your imagination to beat the clock before time runs out, break all the
-          records and claim victory to get bragging rights over your peers.
-        </div>
-        <div className="coming_soon"> </div>
-        <div className="flipdown-container">
-          <div id="flipdown" className="flipdown"></div>
-        </div>
+            <div className="description-block">
+              <p className="description-text">
+                Welcome to D3crypt, the annual online Cryptic hunt hosted by the IEEE Student Branch Manipal.
+              </p>
+              <p className="description-text">
+                D3crypt offers an exciting platform for 2nd year students and above to sharpen their wits and prove themselves as the next Sherlock Holmes.
+              </p>
+              <p className="description-text highlight-text">
+                With the thrill of cracking cryptic clues comes even more excitement - Cash prizes await the top 3 finishers!
+              </p>
+            </div>
 
-        {!loggedin && (
-          <a href="/register">
-            <button className="register-btn-2">
-              <span className="register-2">Begin your Quest!</span>
-              <div className="register-btn-2-overlay"></div>
-            </button>
-          </a>
-        )}
-        <a href="#about">
-          <div className="r-container">
-            <div className="r-more">Read More</div>
-            <AiOutlineArrowDown className="down-arrow" />
+            <div className="cta-group">
+              <div className="coming-soon-label">Coming Soon</div>
+
+              {/* Flipdown container*/}
+              <div id="flipdown" className="flipdown"></div>
+
+              {!loggedin && (
+                <a href="/register" className="cta-link">
+                  <button className="primary-cta-btn">
+                    <span>Begin your Quest!</span>
+                    <div className="btn-glow"></div>
+                  </button>
+                </a>
+              )}
+            </div>
           </div>
+
+          <div className="hero-visuals">
+            {/* Placeholder for visuals*/}
+          </div>
+        </div>
+
+        <a href="#about" className="scroll-indicator">
+          <span className="scroll-text">Read More</span>
+          <AiOutlineArrowDown className="scroll-arrow" />
         </a>
-      </div>
-    </>
+      </main>
+    </div>
   );
 }
