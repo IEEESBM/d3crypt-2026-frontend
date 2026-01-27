@@ -1,0 +1,159 @@
+.navbar-wrapper {
+  position: fixed;     
+  top: 16px;           
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 999;
+  overflow: visible;
+}
+
+
+.navbar-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: min(92vw, 1100px);
+
+  color: white;
+
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(45, 20, 90, 0.85),
+    rgba(25, 10, 55, 0.85)
+  );
+
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  animation: navIn 0.8s ease forwards;
+}
+
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  /*white-space: nowrap;*/
+}
+
+.nav-logo img {
+  width: 50px;
+  height: 50px;
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-ieee {
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.nav-manipal {
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  opacity: 0.85;
+}
+
+
+
+.nav-logo span {
+  letter-spacing: 0.15em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  font-family: "Space Mono", monospace;
+  font-style: italic;
+  color: white;
+}
+
+.nav-links li {
+  position: relative;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+.nav-links li:hover {
+  opacity: 1;
+}
+
+/*.nav-links li.active {
+  opacity: 1;
+}*/
+
+/*.nav-links li.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 6px;
+  height: 6px;
+  background: #b48cff;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px #b48cff;
+}
+*/
+
+.nav-signin {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nav-signin:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+
+  .navbar-pill {
+    width: 85vw;
+    padding: 0.65rem 1.2rem;
+  }
+
+  .navbar-pill {
+    justify-content: space-between;
+  }
+}
+
