@@ -1,94 +1,184 @@
+/* --- 1. RESTORE ORIGINAL FONT --- */
 @font-face {
   font-family: "Avenir";
   src: url("../../assets/fonts/AvenirLTStd-Black.otf");
 }
 
-.rules-container {
-  background-color: #002a3a;
-  min-height: calc(100vh - 90px);
-  position: absolute;
+.faq-section-wrapper {
+  padding: 150px 20px 100px;
+  min-height: 100vh;
   width: 100%;
-  top: 90px;
-  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+  font-family: "Avenir", sans-serif;
 }
 
-#acc {
-  background-color: lightcyan;
-  color: black;
+/* --- TITLE --- */
+.faq-main-title {
+  font-weight: 900;
+  font-size: 4rem;
+  color: white;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+  letter-spacing: 2px;
 }
 
-.accordion-item {
-  width: 70vw;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 24px;
-  border: none;
-  font-family: Avenir LT Std;
-  font-style: normal;
-  font-weight: 350;
-  font-size: 16px;
-  line-height: 24px;
-  color: #9c9c9c;
+/* --- DESKTOP HORIZONTAL STYLES --- */
+.desktop-faq-container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  gap: 15px;
 }
 
-.accordion-collapse,
-.accordion-collapse.show,
-.accordion-collapse.collapsing {
-  background-color: #292929 !important;
-}
-
-.accordion-body,
-.accordion-collapse .accordion-body,
-.accordion-collapse.show .accordion-body,
-.accordion-collapse.collapsing .accordion-body {
-  background-color: #292929 !important;
-  border: none !important;
-  color: white !important;
-  transition: all 100000s ease-in-out !important;
-}
-
-.accordion-collapse.collapsing,
-.accordion-collapse.collapse,
-.accordion-collapse.show {
-  transition: all 0.3s ease-in-out !important;
-  background-color: #292929 !important;
-}
-
-.accordion-button:after {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !important;
-}
-
-#acc {
-  font-family: Avenir LT Std;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 24px;
-  line-height: 28px;
-  padding-left: 29px;
-  padding-top: 14.5px;
-  padding-right: 29px;
-  padding-bottom: 14.5px;
-}
-
-#accordion-item {
-  border: none;
-}
-
-#accordion-item::focus {
-  outline: none;
-}
-
-.collapse:not(.show) {
-  background-color: #292929 !important;
-}
-
-.collapsing {
-  background-color: #292929 !important;
-  height: 0;
+.faq-panel {
+  position: relative;
+  height: 100%;
+  background: rgba(20, 10, 30, 0.4); 
+  border-radius: 30px;
   overflow: hidden;
-  transition: height 0.3s ease !important;
+  cursor: pointer;
+  flex: 1;
+  transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.accordion-body * {
-  color: white !important;
+.faq-panel.active {
+  flex: 4;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.8), rgba(46, 16, 101, 0.9));
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.panel-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.panel-title-vertical {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  white-space: nowrap;
+  transform-origin: left bottom;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  width: 400px;
+  text-align: left;
+}
+
+.panel-body-horizontal {
+  width: 100%;
+  text-align: left;
+}
+
+.panel-body-horizontal h3 {
+  font-family: "Avenir", sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: #ffffff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.panel-body-horizontal p {
+  font-family: "Avenir", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 550px;
+  margin-top: 20px;
+}
+
+.glow-bar {
+  width: 80px;
+  height: 6px;
+  background: #a855f7;
+  margin-top: 30px;
+  box-shadow: 0 0 20px #a855f7;
+  border-radius: 10px;
+}
+
+/* --- MOBILE FOCUS STACK STYLES --- */
+.mobile-faq-container {
+  flex-direction: column;
+  width: 100%;
+  padding: 0 20px;
+  gap: 12px; /* Tighter gap makes the pop effect look cooler */
+}
+
+.mobile-faq-card {
+  background: rgba(30, 20, 50, 0.6); /* Default Dark */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.mobile-faq-card.open {
+  background: linear-gradient(135deg, rgba(140, 80, 220, 0.9), rgba(100, 50, 180, 0.8));
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4); /* Deep shadow to lift it up */
+  z-index: 10; /* Important: Brings it above other cards */
+}
+
+.mobile-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-q-text {
+  font-weight: 900;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.mobile-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.mobile-body {
+  padding: 0 20px 25px 20px;
+}
+
+.mobile-body p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.mobile-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin-bottom: 15px;
 }
