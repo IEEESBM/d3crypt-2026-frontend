@@ -1,205 +1,164 @@
-import React from "react";
+import { useState } from "react";
+import PropTypes from "prop-types"; // <--- 1. ADD THIS IMPORT
+import { motion, AnimatePresence } from "framer-motion";
 import "./faq.css";
-import MobileNav from "../MobileNav/MobileNav.jsx";
+
+const questions = [
+  {
+    id: 1,
+    question: "When is the event?",
+    answer: "D3CRYPT is live from 6th April 6 P.M. to 8th April 6 P.M. It's a 48-hour marathon of wit and logic."
+  },
+  {
+    id: 2,
+    question: "Who can participate?",
+    answer: "Open to ALL undergraduate students from any college. If you have a brain and an internet connection, you are in."
+  },
+  {
+    id: 3,
+    question: "What are the topics?",
+    answer: "5 Categories: Technology, Pop Culture, Sports, Life in Manipal, and IEEE history. Expect the unexpected."
+  },
+  {
+    id: 4,
+    question: "Prize Money?",
+    answer: "Yes! Total prize pool is INR 4,000 for the top three masterminds. Cash in hand, glory forever."
+  },
+  {
+    id: 5,
+    question: "Marking Scheme?",
+    answer: "Easy (100), Medium (200), Hard (300). Score drops with attempts (100% -> 90% -> 80% -> 50%). 3-streak gives +20 bonus."
+  },
+  {
+    id: 6,
+    question: "Can I take breaks?",
+    answer: "Yes. Your progress is saved automatically. Sleep, eat, come back, and crack the code."
+  }
+];
 
 export default function FAQs() {
+  const [activeId, setActiveId] = useState(1);
+
   return (
-    <div className="rules-container">
-      <div className="rules-h">FAQs</div>
-      <div className="accordion" id="accordionExample">
-        <div className="accordion-item" id="accordion-item">
-          <div className="accordion-header" id="headingOne">
-            <button
-              className="accordion-button"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseOne"
-              aria-expanded="true"
-              aria-controls="collapseOne"
-            >
-              1) When is the event conducted?
-            </button>
-          </div>
-          <div
-            id="collapseOne"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingOne"
-            data-bs-parent="#accordionExample"
-          >
-            <div className="accordion-body">
-              D3CRYPT is an online guessing game made to test your analytical
-              aptitude. The event will be live from 6th April 6 P.M. - 8th April
-              6 P.M.
-            </div>
-          </div>
-        </div>
+    <div className="faq-section-wrapper">
+      <motion.h1 
+        className="faq-main-title"
+        initial={{ opacity: 0, y: -50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
+        FAQs
+      </motion.h1>
 
-        <div className="accordion-item" id="accordion-item">
-          <h2 className="accordion-header" id="headingTwo">
-            <button
-              className="accordion-button collapsed"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseTwo"
-              aria-expanded="false"
-              aria-controls="collapseTwo"
-            >
-              2) What is the criteria for participation in the event?
-            </button>
-          </h2>
-          <div
-            id="collapseTwo"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingTwo"
-            data-bs-parent="#accordionExample"
+      {/* --- DESKTOP: HORIZONTAL GALLERY --- */}
+      <div className="d-none d-lg-flex desktop-faq-container">
+        {questions.map((q) => (
+          <motion.div
+            key={q.id}
+            layout
+            onHoverStart={() => setActiveId(q.id)}
+            onClick={() => setActiveId(q.id)}
+            className={`faq-panel ${activeId === q.id ? "active" : ""}`}
           >
-            <div className="accordion-body">
-              The event is open to all Undergraduate branches and colleges.
-            </div>
-          </div>
-        </div>
+            <div className="panel-content">
+              <motion.h3 
+                className="panel-title-vertical"
+                animate={{ opacity: activeId === q.id ? 0 : 1 }}
+              >
+                {q.question}
+              </motion.h3>
 
-        <div className="accordion-item" id="accordion-item">
-          <div className="accordion-header" id="headingThree">
-            <button
-              className="accordion-button collapsed"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseThree"
-              aria-expanded="false"
-              aria-controls="collapseThree"
-            >
-              3) What are the questions based on?
-            </button>
-          </div>
-          <div
-            id="collapseThree"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingThree"
-            data-bs-parent="#accordionExample"
-          >
-            <div className="accordion-body">
-              The event has questions under 5 broad categories:
-              <ul>
-                <li>Technology</li>
-                <li>Music/Pop culture</li>
-                <li>Sports</li>
-                <li>Life in Manipal</li>
-                <li>IEEE</li>
-              </ul>
+              <AnimatePresence mode="wait">
+                {activeId === q.id && (
+                  <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 10 }}
+                    transition={{ delay: 0.2 }}
+                    className="panel-body-horizontal"
+                  >
+                    <h3>{q.question}</h3>
+                    <p>{q.answer}</p>
+                    <div className="glow-bar"></div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        ))}
+      </div>
 
-        <div className="accordion-item" id="accordion-item">
-          <div className="accordion-header" id="headingFour">
-            <button
-              className="accordion-button"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseFour"
-              aria-expanded="true"
-              aria-controls="collapseFour"
-            >
-              4) Is there any prize money rewarded for the event?
-            </button>
-          </div>
-          <div
-            id="collapseFour"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingFour"
-            data-bs-parent="#accordionExample"
-          >
-            <div className="accordion-body">
-              Yes, the top three position holders will be awarded prize money.
-            </div>
-          </div>
-        </div>
-
-        <div className="accordion-item" id="accordion-item">
-          <div className="accordion-header" id="headingFive">
-            <button
-              className="accordion-button"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseFive"
-              aria-expanded="true"
-              aria-controls="collapseFive"
-            >
-              5) How does the marking scheme for the event work?
-            </button>
-          </div>
-          <div
-            id="collapseFive"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingFive"
-            data-bs-parent="#accordionExample"
-          >
-            <div className="accordion-body">
-              <p>
-                The points awarded per question differ according to the
-                difficulty level of the question. The original points for Easy,
-                Medium, and Hard are 100, 200, and 300.
-                <br />
-                <br />
-                Fancy a mathematical equation? We do too. Assume the marks
-                awarded for one question as P. The scoring system assesses your
-                answer and then goes on to follow the below mentioned logic:
-                <br />
-                Successful in the first attempt = P.
-                <br />
-                Successful in the 2nd = 0.9 * P.
-                <br />
-                Successful in the third = 0.8 * P.
-                <br />
-                For all other successful attempts = 0.5 * P.
-                <br />
-                Got 3 consecutive answers right? Score a 20 point bonus.
-                <br />
-                If you are stuck on a question and cannot figure out the answer
-                using the clues given, you can also opt for hints. In total, you
-                will be allowed to sneak a peek at 2 hints for a question.
-                However, beware! Using hints deducts points from your total
-                score. Opting for hints will cost you 30 points and 50 points on
-                each consecutive hint.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="accordion-item" id="accordion-item">
-          <div className="accordion-header" id="headingSix">
-            <button
-              className="accordion-button"
-              type="button"
-              data-bs-toggle="collapse"
-              id="acc"
-              data-bs-target="#collapseSix"
-              aria-expanded="true"
-              aria-controls="collapseSix"
-            >
-              6) Do I have to finish attempting all the questions together?
-            </button>
-          </div>
-          <div
-            id="collapseSix"
-            className="accordion-collapse collapse"
-            aria-labelledby="headingSix"
-            data-bs-parent="#accordionExample"
-          >
-            <div className="accordion-body">
-              No, your progress in the event will be continuously recorded,
-              which allows you to stop, take a break and resume attempting the
-              questions from where you had left.
-            </div>
-          </div>
-        </div>
+      {/* --- MOBILE: FOCUS STACK --- */}
+      <div className="d-flex d-lg-none mobile-faq-container">
+        {questions.map((q) => (
+          <MobileAccordionItem 
+            key={q.id} 
+            data={q} 
+            isOpen={activeId === q.id} 
+            onClick={() => setActiveId(activeId === q.id ? null : q.id)} 
+          />
+        ))}
       </div>
     </div>
   );
 }
+
+// --- SMOOTHER MOBILE COMPONENT ---
+const MobileAccordionItem = ({ data, isOpen, onClick }) => {
+  return (
+    <motion.div 
+      layout 
+      className={`mobile-faq-card ${isOpen ? "open" : ""}`}
+      onClick={onClick}
+      initial={false}
+      // Scale is subtle now (1.02 instead of 1.05) to reduce jitter
+      animate={isOpen ? { scale: 1.02, opacity: 1 } : { scale: 1, opacity: 0.8 }}
+      transition={{ 
+        layout: { duration: 0.4, type: "spring", stiffness: 100, damping: 15 }, // Soft spring
+        scale: { duration: 0.3 } // Fast but smooth scale
+      }}
+    >
+      <motion.div layout="position" className="mobile-header">
+        <span className="mobile-q-text">{data.question}</span>
+        <motion.div 
+          className="mobile-icon-wrapper"
+          animate={{ rotate: isOpen ? 45 : 0, backgroundColor: isOpen ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0)" }}
+          transition={{ duration: 0.3 }}
+        >
+          <span style={{ fontSize: "1.5rem", fontWeight: "300", lineHeight: 1 }}>+</span>
+        </motion.div>
+      </motion.div>
+      
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            // Standard easing for height is often smoother than spring on mobile
+            transition={{ duration: 0.3, ease: "easeInOut" }} 
+            className="mobile-body"
+          >
+            <div className="mobile-divider"></div>
+            <p>{data.answer}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
+// --- 2. ADD THIS VALIDATION BLOCK AT THE END ---
+MobileAccordionItem.propTypes = {
+  data: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    question: PropTypes.string.isRequired,
+    // Answer can be string or JSX (node)
+    answer: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.node
+    ]).isRequired,
+  }).isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onClick: PropTypes.func.isRequired,
+};
